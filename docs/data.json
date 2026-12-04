@@ -1,0 +1,1542 @@
+{
+ "counts": {
+  "raw_rows": 114000,
+  "track_genre_rows": 97706,
+  "unique_tracks": 80393,
+  "genres": 114
+ },
+ "genres": [
+  {
+   "genre": "pop-film",
+   "songs": 997,
+   "avg_pop": 59.4,
+   "hit_rate": 0.0672
+  },
+  {
+   "genre": "k-pop",
+   "songs": 960,
+   "avg_pop": 59.22,
+   "hit_rate": 0.2344
+  },
+  {
+   "genre": "pop",
+   "songs": 815,
+   "avg_pop": 58.37,
+   "hit_rate": 0.389
+  },
+  {
+   "genre": "electro",
+   "songs": 622,
+   "avg_pop": 58.0,
+   "hit_rate": 0.3875
+  },
+  {
+   "genre": "house",
+   "songs": 596,
+   "avg_pop": 57.31,
+   "hit_rate": 0.3708
+  },
+  {
+   "genre": "chill",
+   "songs": 960,
+   "avg_pop": 55.89,
+   "hit_rate": 0.0479
+  },
+  {
+   "genre": "edm",
+   "songs": 634,
+   "avg_pop": 55.04,
+   "hit_rate": 0.2855
+  },
+  {
+   "genre": "metal",
+   "songs": 793,
+   "avg_pop": 54.97,
+   "hit_rate": 0.2736
+  },
+  {
+   "genre": "indie-pop",
+   "songs": 741,
+   "avg_pop": 54.87,
+   "hit_rate": 0.2389
+  },
+  {
+   "genre": "indie",
+   "songs": 712,
+   "avg_pop": 54.48,
+   "hit_rate": 0.2598
+  },
+  {
+   "genre": "hip-hop",
+   "songs": 708,
+   "avg_pop": 53.31,
+   "hit_rate": 0.1893
+  },
+  {
+   "genre": "sad",
+   "songs": 986,
+   "avg_pop": 53.12,
+   "hit_rate": 0.0294
+  },
+  {
+   "genre": "alt-rock",
+   "songs": 650,
+   "avg_pop": 52.1,
+   "hit_rate": 0.2538
+  },
+  {
+   "genre": "progressive-house",
+   "songs": 897,
+   "avg_pop": 51.97,
+   "hit_rate": 0.0546
+  },
+  {
+   "genre": "grunge",
+   "songs": 961,
+   "avg_pop": 51.54,
+   "hit_rate": 0.0968
+  },
+  {
+   "genre": "soul",
+   "songs": 389,
+   "avg_pop": 50.89,
+   "hit_rate": 0.2751
+  },
+  {
+   "genre": "emo",
+   "songs": 952,
+   "avg_pop": 50.55,
+   "hit_rate": 0.0819
+  },
+  {
+   "genre": "piano",
+   "songs": 900,
+   "avg_pop": 50.21,
+   "hit_rate": 0.0656
+  },
+  {
+   "genre": "singer-songwriter",
+   "songs": 754,
+   "avg_pop": 50.15,
+   "hit_rate": 0.1499
+  },
+  {
+   "genre": "songwriter",
+   "songs": 754,
+   "avg_pop": 50.15,
+   "hit_rate": 0.1499
+  },
+  {
+   "genre": "indian",
+   "songs": 987,
+   "avg_pop": 50.13,
+   "hit_rate": 0.0284
+  },
+  {
+   "genre": "british",
+   "songs": 874,
+   "avg_pop": 50.12,
+   "hit_rate": 0.0835
+  },
+  {
+   "genre": "hard-rock",
+   "songs": 858,
+   "avg_pop": 49.69,
+   "hit_rate": 0.1713
+  },
+  {
+   "genre": "anime",
+   "songs": 991,
+   "avg_pop": 49.16,
+   "hit_rate": 0.0242
+  },
+  {
+   "genre": "deep-house",
+   "songs": 913,
+   "avg_pop": 48.96,
+   "hit_rate": 0.0142
+  },
+  {
+   "genre": "psych-rock",
+   "songs": 876,
+   "avg_pop": 48.78,
+   "hit_rate": 0.0719
+  },
+  {
+   "genre": "folk",
+   "songs": 790,
+   "avg_pop": 48.11,
+   "hit_rate": 0.1076
+  },
+  {
+   "genre": "j-pop",
+   "songs": 857,
+   "avg_pop": 48.01,
+   "hit_rate": 0.0607
+  },
+  {
+   "genre": "sertanejo",
+   "songs": 999,
+   "avg_pop": 47.91,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "blues",
+   "songs": 653,
+   "avg_pop": 47.71,
+   "hit_rate": 0.1057
+  },
+  {
+   "genre": "ambient",
+   "songs": 931,
+   "avg_pop": 47.44,
+   "hit_rate": 0.0193
+  },
+  {
+   "genre": "alternative",
+   "songs": 515,
+   "avg_pop": 47.26,
+   "hit_rate": 0.3262
+  },
+  {
+   "genre": "electronic",
+   "songs": 942,
+   "avg_pop": 47.05,
+   "hit_rate": 0.0191
+  },
+  {
+   "genre": "brazil",
+   "songs": 964,
+   "avg_pop": 46.24,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "funk",
+   "songs": 706,
+   "avg_pop": 45.78,
+   "hit_rate": 0.1048
+  },
+  {
+   "genre": "mandopop",
+   "songs": 989,
+   "avg_pop": 45.53,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "pagode",
+   "songs": 975,
+   "avg_pop": 45.43,
+   "hit_rate": 0.0041
+  },
+  {
+   "genre": "r-n-b",
+   "songs": 808,
+   "avg_pop": 45.4,
+   "hit_rate": 0.0421
+  },
+  {
+   "genre": "metalcore",
+   "songs": 959,
+   "avg_pop": 45.34,
+   "hit_rate": 0.0177
+  },
+  {
+   "genre": "acoustic",
+   "songs": 944,
+   "avg_pop": 45.0,
+   "hit_rate": 0.0191
+  },
+  {
+   "genre": "dance",
+   "songs": 502,
+   "avg_pop": 44.99,
+   "hit_rate": 0.4861
+  },
+  {
+   "genre": "punk",
+   "songs": 852,
+   "avg_pop": 44.9,
+   "hit_rate": 0.1056
+  },
+  {
+   "genre": "french",
+   "songs": 919,
+   "avg_pop": 44.65,
+   "hit_rate": 0.0392
+  },
+  {
+   "genre": "dubstep",
+   "songs": 951,
+   "avg_pop": 44.45,
+   "hit_rate": 0.0032
+  },
+  {
+   "genre": "swedish",
+   "songs": 849,
+   "avg_pop": 43.79,
+   "hit_rate": 0.0471
+  },
+  {
+   "genre": "disco",
+   "songs": 774,
+   "avg_pop": 43.31,
+   "hit_rate": 0.0866
+  },
+  {
+   "genre": "sleep",
+   "songs": 814,
+   "avg_pop": 43.08,
+   "hit_rate": 0.0098
+  },
+  {
+   "genre": "garage",
+   "songs": 959,
+   "avg_pop": 42.68,
+   "hit_rate": 0.0355
+  },
+  {
+   "genre": "jazz",
+   "songs": 318,
+   "avg_pop": 42.68,
+   "hit_rate": 0.0786
+  },
+  {
+   "genre": "dub",
+   "songs": 939,
+   "avg_pop": 42.62,
+   "hit_rate": 0.0032
+  },
+  {
+   "genre": "punk-rock",
+   "songs": 898,
+   "avg_pop": 42.58,
+   "hit_rate": 0.059
+  },
+  {
+   "genre": "mpb",
+   "songs": 960,
+   "avg_pop": 42.49,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "spanish",
+   "songs": 893,
+   "avg_pop": 42.47,
+   "hit_rate": 0.0426
+  },
+  {
+   "genre": "world-music",
+   "songs": 987,
+   "avg_pop": 42.39,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "techno",
+   "songs": 928,
+   "avg_pop": 42.07,
+   "hit_rate": 0.0129
+  },
+  {
+   "genre": "gospel",
+   "songs": 992,
+   "avg_pop": 41.93,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "j-rock",
+   "songs": 971,
+   "avg_pop": 41.88,
+   "hit_rate": 0.0165
+  },
+  {
+   "genre": "forro",
+   "songs": 998,
+   "avg_pop": 41.83,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "groove",
+   "songs": 906,
+   "avg_pop": 41.67,
+   "hit_rate": 0.0143
+  },
+  {
+   "genre": "turkish",
+   "songs": 977,
+   "avg_pop": 41.62,
+   "hit_rate": 0.0041
+  },
+  {
+   "genre": "country",
+   "songs": 413,
+   "avg_pop": 41.23,
+   "hit_rate": 0.2107
+  },
+  {
+   "genre": "german",
+   "songs": 642,
+   "avg_pop": 40.79,
+   "hit_rate": 0.0623
+  },
+  {
+   "genre": "latino",
+   "songs": 634,
+   "avg_pop": 40.45,
+   "hit_rate": 0.2744
+  },
+  {
+   "genre": "trance",
+   "songs": 930,
+   "avg_pop": 40.43,
+   "hit_rate": 0.0108
+  },
+  {
+   "genre": "synth-pop",
+   "songs": 906,
+   "avg_pop": 40.37,
+   "hit_rate": 0.043
+  },
+  {
+   "genre": "hardcore",
+   "songs": 899,
+   "avg_pop": 40.13,
+   "hit_rate": 0.0367
+  },
+  {
+   "genre": "rock",
+   "songs": 475,
+   "avg_pop": 40.0,
+   "hit_rate": 0.4168
+  },
+  {
+   "genre": "samba",
+   "songs": 981,
+   "avg_pop": 39.58,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "children",
+   "songs": 889,
+   "avg_pop": 39.42,
+   "hit_rate": 0.0022
+  },
+  {
+   "genre": "dancehall",
+   "songs": 851,
+   "avg_pop": 39.29,
+   "hit_rate": 0.0212
+  },
+  {
+   "genre": "rock-n-roll",
+   "songs": 892,
+   "avg_pop": 38.6,
+   "hit_rate": 0.0168
+  },
+  {
+   "genre": "reggaeton",
+   "songs": 638,
+   "avg_pop": 37.39,
+   "hit_rate": 0.2476
+  },
+  {
+   "genre": "ska",
+   "songs": 954,
+   "avg_pop": 36.82,
+   "hit_rate": 0.0115
+  },
+  {
+   "genre": "rockabilly",
+   "songs": 856,
+   "avg_pop": 36.77,
+   "hit_rate": 0.014
+  },
+  {
+   "genre": "minimal-techno",
+   "songs": 944,
+   "avg_pop": 35.96,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "trip-hop",
+   "songs": 964,
+   "avg_pop": 35.68,
+   "hit_rate": 0.0021
+  },
+  {
+   "genre": "cantopop",
+   "songs": 984,
+   "avg_pop": 35.28,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "reggae",
+   "songs": 608,
+   "avg_pop": 33.93,
+   "hit_rate": 0.176
+  },
+  {
+   "genre": "club",
+   "songs": 994,
+   "avg_pop": 33.41,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "industrial",
+   "songs": 930,
+   "avg_pop": 33.38,
+   "hit_rate": 0.0172
+  },
+  {
+   "genre": "death-metal",
+   "songs": 975,
+   "avg_pop": 32.97,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "show-tunes",
+   "songs": 959,
+   "avg_pop": 32.56,
+   "hit_rate": 0.0156
+  },
+  {
+   "genre": "salsa",
+   "songs": 902,
+   "avg_pop": 31.05,
+   "hit_rate": 0.0067
+  },
+  {
+   "genre": "malay",
+   "songs": 995,
+   "avg_pop": 30.49,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "guitar",
+   "songs": 978,
+   "avg_pop": 30.16,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "new-age",
+   "songs": 961,
+   "avg_pop": 30.06,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "goth",
+   "songs": 982,
+   "avg_pop": 29.42,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "hardstyle",
+   "songs": 926,
+   "avg_pop": 28.67,
+   "hit_rate": 0.0011
+  },
+  {
+   "genre": "power-pop",
+   "songs": 940,
+   "avg_pop": 28.53,
+   "hit_rate": 0.016
+  },
+  {
+   "genre": "party",
+   "songs": 733,
+   "avg_pop": 28.52,
+   "hit_rate": 0.0068
+  },
+  {
+   "genre": "opera",
+   "songs": 882,
+   "avg_pop": 27.7,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "disney",
+   "songs": 994,
+   "avg_pop": 27.66,
+   "hit_rate": 0.005
+  },
+  {
+   "genre": "j-dance",
+   "songs": 966,
+   "avg_pop": 27.44,
+   "hit_rate": 0.0052
+  },
+  {
+   "genre": "drum-and-bass",
+   "songs": 993,
+   "avg_pop": 26.71,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "study",
+   "songs": 985,
+   "avg_pop": 26.47,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "heavy-metal",
+   "songs": 996,
+   "avg_pop": 26.23,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "bluegrass",
+   "songs": 988,
+   "avg_pop": 25.94,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "afrobeat",
+   "songs": 984,
+   "avg_pop": 24.78,
+   "hit_rate": 0.0041
+  },
+  {
+   "genre": "j-idol",
+   "songs": 997,
+   "avg_pop": 24.76,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "comedy",
+   "songs": 996,
+   "avg_pop": 24.64,
+   "hit_rate": 0.002
+  },
+  {
+   "genre": "classical",
+   "songs": 551,
+   "avg_pop": 22.89,
+   "hit_rate": 0.0127
+  },
+  {
+   "genre": "happy",
+   "songs": 956,
+   "avg_pop": 22.69,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "black-metal",
+   "songs": 994,
+   "avg_pop": 22.53,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "latin",
+   "songs": 405,
+   "avg_pop": 20.44,
+   "hit_rate": 0.1506
+  },
+  {
+   "genre": "breakbeat",
+   "songs": 996,
+   "avg_pop": 20.19,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "tango",
+   "songs": 986,
+   "avg_pop": 20.15,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "honky-tonk",
+   "songs": 981,
+   "avg_pop": 16.41,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "idm",
+   "songs": 984,
+   "avg_pop": 15.98,
+   "hit_rate": 0.001
+  },
+  {
+   "genre": "kids",
+   "songs": 963,
+   "avg_pop": 15.37,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "grindcore",
+   "songs": 995,
+   "avg_pop": 14.67,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "chicago-house",
+   "songs": 994,
+   "avg_pop": 12.38,
+   "hit_rate": 0.002
+  },
+  {
+   "genre": "detroit-techno",
+   "songs": 997,
+   "avg_pop": 11.19,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "romance",
+   "songs": 349,
+   "avg_pop": 9.19,
+   "hit_rate": 0.0
+  },
+  {
+   "genre": "iranian",
+   "songs": 340,
+   "avg_pop": 6.46,
+   "hit_rate": 0.0
+  }
+ ],
+ "features": {
+  "corr": {
+   "danceability": 0.061,
+   "energy": -0.036,
+   "valence": -0.013,
+   "acousticness": -0.007,
+   "speechiness": -0.091,
+   "instrumentalness": -0.181,
+   "liveness": -0.052,
+   "tempo": -0.019,
+   "loudness": 0.068,
+   "duration_ms": -0.053
+  },
+  "bins": {
+   "danceability": [
+    {
+     "bin": 0.0,
+     "avg_pop": 32.05,
+     "n": 555
+    },
+    {
+     "bin": 0.1,
+     "avg_pop": 31.03,
+     "n": 2275
+    },
+    {
+     "bin": 0.2,
+     "avg_pop": 33.41,
+     "n": 4797
+    },
+    {
+     "bin": 0.3,
+     "avg_pop": 37.06,
+     "n": 8844
+    },
+    {
+     "bin": 0.4,
+     "avg_pop": 39.3,
+     "n": 15765
+    },
+    {
+     "bin": 0.5,
+     "avg_pop": 39.96,
+     "n": 21303
+    },
+    {
+     "bin": 0.6,
+     "avg_pop": 40.1,
+     "n": 21002
+    },
+    {
+     "bin": 0.7,
+     "avg_pop": 39.17,
+     "n": 15731
+    },
+    {
+     "bin": 0.8,
+     "avg_pop": 37.67,
+     "n": 6405
+    },
+    {
+     "bin": 0.9,
+     "avg_pop": 35.93,
+     "n": 1029
+    }
+   ],
+   "energy": [
+    {
+     "bin": 0.0,
+     "avg_pop": 37.49,
+     "n": 2801
+    },
+    {
+     "bin": 0.1,
+     "avg_pop": 35.04,
+     "n": 3422
+    },
+    {
+     "bin": 0.2,
+     "avg_pop": 36.48,
+     "n": 4823
+    },
+    {
+     "bin": 0.3,
+     "avg_pop": 39.2,
+     "n": 6550
+    },
+    {
+     "bin": 0.4,
+     "avg_pop": 41.14,
+     "n": 9280
+    },
+    {
+     "bin": 0.5,
+     "avg_pop": 40.85,
+     "n": 10896
+    },
+    {
+     "bin": 0.6,
+     "avg_pop": 40.92,
+     "n": 12737
+    },
+    {
+     "bin": 0.7,
+     "avg_pop": 40.95,
+     "n": 13882
+    },
+    {
+     "bin": 0.8,
+     "avg_pop": 38.52,
+     "n": 15664
+    },
+    {
+     "bin": 0.9,
+     "avg_pop": 34.36,
+     "n": 17651
+    }
+   ],
+   "valence": [
+    {
+     "bin": 0.0,
+     "avg_pop": 34.39,
+     "n": 7506
+    },
+    {
+     "bin": 0.1,
+     "avg_pop": 39.02,
+     "n": 10462
+    },
+    {
+     "bin": 0.2,
+     "avg_pop": 40.14,
+     "n": 11575
+    },
+    {
+     "bin": 0.3,
+     "avg_pop": 40.48,
+     "n": 12785
+    },
+    {
+     "bin": 0.4,
+     "avg_pop": 40.08,
+     "n": 11579
+    },
+    {
+     "bin": 0.5,
+     "avg_pop": 39.46,
+     "n": 11479
+    },
+    {
+     "bin": 0.6,
+     "avg_pop": 38.8,
+     "n": 10525
+    },
+    {
+     "bin": 0.7,
+     "avg_pop": 37.94,
+     "n": 8893
+    },
+    {
+     "bin": 0.8,
+     "avg_pop": 37.21,
+     "n": 7490
+    },
+    {
+     "bin": 0.9,
+     "avg_pop": 35.82,
+     "n": 5412
+    }
+   ],
+   "acousticness": [
+    {
+     "bin": 0.0,
+     "avg_pop": 37.58,
+     "n": 41972
+    },
+    {
+     "bin": 0.1,
+     "avg_pop": 40.42,
+     "n": 9638
+    },
+    {
+     "bin": 0.2,
+     "avg_pop": 41.36,
+     "n": 6756
+    },
+    {
+     "bin": 0.3,
+     "avg_pop": 42.3,
+     "n": 5600
+    },
+    {
+     "bin": 0.4,
+     "avg_pop": 41.87,
+     "n": 5067
+    },
+    {
+     "bin": 0.5,
+     "avg_pop": 40.88,
+     "n": 4847
+    },
+    {
+     "bin": 0.6,
+     "avg_pop": 40.13,
+     "n": 5187
+    },
+    {
+     "bin": 0.7,
+     "avg_pop": 39.0,
+     "n": 5700
+    },
+    {
+     "bin": 0.8,
+     "avg_pop": 36.75,
+     "n": 5799
+    },
+    {
+     "bin": 0.9,
+     "avg_pop": 34.59,
+     "n": 7140
+    }
+   ],
+   "tempo": [
+    {
+     "bin": 40,
+     "avg_pop": 35.05,
+     "n": 276
+    },
+    {
+     "bin": 60,
+     "avg_pop": 38.57,
+     "n": 6008
+    },
+    {
+     "bin": 80,
+     "avg_pop": 39.38,
+     "n": 18463
+    },
+    {
+     "bin": 100,
+     "avg_pop": 39.18,
+     "n": 20049
+    },
+    {
+     "bin": 120,
+     "avg_pop": 38.31,
+     "n": 26839
+    },
+    {
+     "bin": 140,
+     "avg_pop": 39.45,
+     "n": 13446
+    },
+    {
+     "bin": 160,
+     "avg_pop": 37.35,
+     "n": 9529
+    },
+    {
+     "bin": 180,
+     "avg_pop": 37.1,
+     "n": 2472
+    },
+    {
+     "bin": 200,
+     "avg_pop": 38.2,
+     "n": 456
+    }
+   ]
+  },
+  "n": 97706
+ },
+ "artists": {
+  "top_streams": [
+   {
+    "artist": "The Weeknd",
+    "streams": 23929760757
+   },
+   {
+    "artist": "Bad Bunny",
+    "streams": 23813527270
+   },
+   {
+    "artist": "Ed Sheeran",
+    "streams": 15316587718
+   },
+   {
+    "artist": "Taylor Swift",
+    "streams": 14630378183
+   },
+   {
+    "artist": "Harry Styles",
+    "streams": 11608645649
+   },
+   {
+    "artist": "Eminem",
+    "streams": 10193727260
+   },
+   {
+    "artist": "Dua Lipa",
+    "streams": 9980020481
+   },
+   {
+    "artist": "Justin Bieber",
+    "streams": 8243081039
+   },
+   {
+    "artist": "Drake",
+    "streams": 8043031261
+   },
+   {
+    "artist": "BTS",
+    "streams": 7780428159
+   }
+  ],
+  "top_hits": [
+   {
+    "artist": "Bad Bunny",
+    "hits": 40
+   },
+   {
+    "artist": "Taylor Swift",
+    "hits": 38
+   },
+   {
+    "artist": "The Weeknd",
+    "hits": 37
+   },
+   {
+    "artist": "Kendrick Lamar",
+    "hits": 23
+   },
+   {
+    "artist": "SZA",
+    "hits": 23
+   },
+   {
+    "artist": "Feid",
+    "hits": 21
+   },
+   {
+    "artist": "Drake",
+    "hits": 19
+   },
+   {
+    "artist": "Harry Styles",
+    "hits": 17
+   },
+   {
+    "artist": "Peso Pluma",
+    "hits": 16
+   },
+   {
+    "artist": "Ed Sheeran",
+    "hits": 14
+   }
+  ],
+  "n_primary_artists": 458,
+  "top10_share": 0.2431,
+  "artists_for_half": 40,
+  "top10pct_share": 0.5329,
+  "pareto": [
+   0.044,
+   0.1583,
+   0.2279,
+   0.2856,
+   0.3316,
+   0.3712,
+   0.4079,
+   0.4369,
+   0.462,
+   0.4854,
+   0.5074,
+   0.528,
+   0.5471,
+   0.5649,
+   0.5815,
+   0.5972,
+   0.6117,
+   0.6253,
+   0.6383,
+   0.6507,
+   0.6626,
+   0.674,
+   0.6849,
+   0.6955,
+   0.706,
+   0.7161,
+   0.7259,
+   0.7355,
+   0.7447,
+   0.7537,
+   0.7624,
+   0.7706,
+   0.7785,
+   0.7861,
+   0.7933,
+   0.8003,
+   0.8071,
+   0.8136,
+   0.8199,
+   0.826,
+   0.8318,
+   0.8374,
+   0.8428,
+   0.8481,
+   0.8532,
+   0.8579,
+   0.8626,
+   0.867,
+   0.8713,
+   0.8755,
+   0.8796,
+   0.8836,
+   0.8875,
+   0.8913,
+   0.895,
+   0.8986,
+   0.9021,
+   0.9056,
+   0.909,
+   0.9123,
+   0.9155,
+   0.9187,
+   0.9217,
+   0.9247,
+   0.9276,
+   0.9303,
+   0.9329,
+   0.9355,
+   0.938,
+   0.9405,
+   0.9429,
+   0.9452,
+   0.9474,
+   0.9496,
+   0.9517,
+   0.9537,
+   0.9557,
+   0.9576,
+   0.9596,
+   0.9614,
+   0.9633,
+   0.965,
+   0.9668,
+   0.9684,
+   0.9701,
+   0.9716,
+   0.9732,
+   0.9747,
+   0.9762,
+   0.9777,
+   0.9791,
+   0.9805,
+   0.9818,
+   0.983,
+   0.9843,
+   0.9855,
+   0.9867,
+   0.9878,
+   0.9889,
+   0.99,
+   0.991,
+   0.992,
+   0.9929,
+   0.9938,
+   0.9946,
+   0.9954,
+   0.9961,
+   0.9967,
+   0.9973,
+   0.9979,
+   0.9984,
+   0.9989,
+   0.9993,
+   0.9997,
+   1.0
+  ]
+ },
+ "explicit": {
+  "explicit": {
+   "n": 8424,
+   "avg_pop": 42.14,
+   "hit_rate": 0.1047
+  },
+  "clean": {
+   "n": 89282,
+   "avg_pop": 38.41,
+   "hit_rate": 0.0514
+  },
+  "by_genre": [
+   {
+    "genre": "pop",
+    "explicit": 68.2,
+    "clean": 57.6,
+    "n_exp": 59
+   },
+   {
+    "genre": "hip-hop",
+    "explicit": 49.5,
+    "clean": 54.3,
+    "n_exp": 150
+   },
+   {
+    "genre": "dance",
+    "explicit": 50.5,
+    "clean": 43.8,
+    "n_exp": 86
+   },
+   {
+    "genre": "rock",
+    "explicit": 47.0,
+    "clean": 39.6,
+    "n_exp": 25
+   },
+   {
+    "genre": "latin",
+    "explicit": 24.2,
+    "clean": 19.8,
+    "n_exp": 60
+   },
+   {
+    "genre": "edm",
+    "explicit": 53.4,
+    "clean": 55.2,
+    "n_exp": 71
+   },
+   {
+    "genre": "r-n-b",
+    "explicit": 54.2,
+    "clean": 44.5,
+    "n_exp": 76
+   },
+   {
+    "genre": "k-pop",
+    "explicit": 52.8,
+    "clean": 59.3,
+    "n_exp": 19
+   }
+  ]
+ },
+ "featured": {
+  "popularity": {
+   "featured": 40.54,
+   "solo": 38.11,
+   "n_featured": 24972,
+   "n_solo": 72734
+  },
+  "streams": {
+   "featured_avg": 427559548,
+   "solo_avg": 568211662,
+   "featured_median": 236864654,
+   "solo_median": 333619963,
+   "n_featured": 366,
+   "n_solo": 586
+  }
+ },
+ "hits": {
+  "streams": {
+   "danceability_%": {
+    "top100": 63.0,
+    "all": 67.0
+   },
+   "energy_%": {
+    "top100": 64.7,
+    "all": 64.3
+   },
+   "valence_%": {
+    "top100": 50.8,
+    "all": 51.4
+   },
+   "acousticness_%": {
+    "top100": 26.5,
+    "all": 27.1
+   },
+   "speechiness_%": {
+    "top100": 7.7,
+    "all": 10.1
+   },
+   "bpm": {
+    "top100": 122.6,
+    "all": 122.6
+   },
+   "in_spotify_playlists": {
+    "top100": 20552.6,
+    "all": 5202.6
+   }
+  },
+  "top100_avg_streams": 1858370889,
+  "all_avg_streams": 514137425,
+  "top100_avg_year": 2012.8,
+  "all_avg_year": 2018.3,
+  "popularity": {
+   "danceability": {
+    "top100": 0.701,
+    "all": 0.566
+   },
+   "energy": {
+    "top100": 0.673,
+    "all": 0.646
+   },
+   "valence": {
+    "top100": 0.436,
+    "all": 0.469
+   },
+   "acousticness": {
+    "top100": 0.22,
+    "all": 0.31
+   },
+   "speechiness": {
+    "top100": 0.097,
+    "all": 0.086
+   },
+   "explicit_share": {
+    "top100": 0.33,
+    "all": 0.086
+   }
+  }
+ },
+ "join": {
+  "most_streamed": 952,
+  "matched": 302,
+  "rate": 0.317,
+  "corr_streams_popularity": 0.292
+ },
+ "extra": {
+  "corr_playlists_streams": 0.79,
+  "corr_duration_pop": -0.053,
+  "duration_bins": [
+   {
+    "minutes": 1,
+    "avg_pop": 31.75,
+    "n": 5572
+   },
+   {
+    "minutes": 2,
+    "avg_pop": 39.37,
+    "n": 21221
+   },
+   {
+    "minutes": 3,
+    "avg_pop": 41.1,
+    "n": 35743
+   },
+   {
+    "minutes": 4,
+    "avg_pop": 39.07,
+    "n": 20333
+   },
+   {
+    "minutes": 5,
+    "avg_pop": 36.4,
+    "n": 7816
+   },
+   {
+    "minutes": 6,
+    "avg_pop": 32.54,
+    "n": 3523
+   },
+   {
+    "minutes": 7,
+    "avg_pop": 31.2,
+    "n": 3498
+   }
+  ],
+  "release_5y": [
+   [
+    1930,
+    1
+   ],
+   [
+    1940,
+    1
+   ],
+   [
+    1945,
+    1
+   ],
+   [
+    1950,
+    2
+   ],
+   [
+    1955,
+    7
+   ],
+   [
+    1960,
+    3
+   ],
+   [
+    1965,
+    1
+   ],
+   [
+    1970,
+    3
+   ],
+   [
+    1975,
+    3
+   ],
+   [
+    1980,
+    7
+   ],
+   [
+    1985,
+    5
+   ],
+   [
+    1990,
+    4
+   ],
+   [
+    1995,
+    10
+   ],
+   [
+    2000,
+    16
+   ],
+   [
+    2005,
+    4
+   ],
+   [
+    2010,
+    53
+   ],
+   [
+    2015,
+    98
+   ],
+   [
+    2020,
+    733
+   ]
+  ]
+ },
+ "top_songs": [
+  {
+   "rank": 1,
+   "track": "Blinding Lights",
+   "artist": "The Weeknd",
+   "streams": 3703895074,
+   "year": "2019"
+  },
+  {
+   "rank": 2,
+   "track": "Shape of You",
+   "artist": "Ed Sheeran",
+   "streams": 3562543890,
+   "year": "2017"
+  },
+  {
+   "rank": 3,
+   "track": "Someone You Loved",
+   "artist": "Lewis Capaldi",
+   "streams": 2887241814,
+   "year": "2018"
+  },
+  {
+   "rank": 4,
+   "track": "Dance Monkey",
+   "artist": "Tones and I",
+   "streams": 2864791672,
+   "year": "2019"
+  },
+  {
+   "rank": 5,
+   "track": "Sunflower - Spider-Man: Into the Spider-Verse",
+   "artist": "Post Malone, Swae Lee",
+   "streams": 2808096550,
+   "year": "2018"
+  },
+  {
+   "rank": 6,
+   "track": "One Dance",
+   "artist": "Drake, WizKid, Kyla",
+   "streams": 2713922350,
+   "year": "2016"
+  },
+  {
+   "rank": 7,
+   "track": "STAY (with Justin Bieber)",
+   "artist": "Justin Bieber, The Kid Laroi",
+   "streams": 2665343922,
+   "year": "2021"
+  },
+  {
+   "rank": 8,
+   "track": "Believer",
+   "artist": "Imagine Dragons",
+   "streams": 2594040133,
+   "year": "2017"
+  },
+  {
+   "rank": 9,
+   "track": "Closer",
+   "artist": "The Chainsmokers, Halsey",
+   "streams": 2591224264,
+   "year": "2016"
+  },
+  {
+   "rank": 10,
+   "track": "Starboy",
+   "artist": "The Weeknd, Daft Punk",
+   "streams": 2565529693,
+   "year": "2016"
+  },
+  {
+   "rank": 11,
+   "track": "Perfect",
+   "artist": "Ed Sheeran",
+   "streams": 2559529074,
+   "year": "2017"
+  },
+  {
+   "rank": 12,
+   "track": "Heat Waves",
+   "artist": "Glass Animals",
+   "streams": 2557975762,
+   "year": "2020"
+  },
+  {
+   "rank": 13,
+   "track": "As It Was",
+   "artist": "Harry Styles",
+   "streams": 2513188493,
+   "year": "2022"
+  },
+  {
+   "rank": 14,
+   "track": "Seï¿½ï¿½o",
+   "artist": "Shawn Mendes, Camila Cabello",
+   "streams": 2484812918,
+   "year": "2019"
+  },
+  {
+   "rank": 15,
+   "track": "Say You Won't Let Go",
+   "artist": "James Arthur",
+   "streams": 2420461338,
+   "year": "2016"
+  }
+ ],
+ "total_streams": 489458828542
+}

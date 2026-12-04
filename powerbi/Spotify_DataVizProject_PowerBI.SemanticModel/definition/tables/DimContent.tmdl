@@ -1,0 +1,22 @@
+/// Dimension. Explicit or clean lyrics (tracks dataset).
+table DimContent
+	lineageTag: 5874626f-2558-5f2d-a359-c618e4d44c4d
+
+	column Content
+		dataType: string
+		lineageTag: eb39ae55-7663-5837-9b59-42dc94e144db
+		summarizeBy: none
+		sourceColumn: Content
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimContent = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Content = text], {{"Clean"}, {"Explicit"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

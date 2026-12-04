@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Data Visualization Project - Topic B</title>
+<style>
+@page { size: A4; margin: 2.3cm 2.2cm 2.2cm 2.2cm;
+  @bottom-center { content: counter(page); font: 10pt Calibri, Arial, sans-serif; color: #444; } }
+@page :first { @bottom-center { content: none; } }
+body { font: 11pt/1.4 Calibri, "Segoe UI", Arial, sans-serif; color: #000; }
+h1 { font-size: 15pt; color: #1f3864; margin: 16pt 0 6pt; font-weight: bold; }
+h1, h2 { break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 12pt; color: #1f3864; margin: 10pt 0 4pt; font-weight: bold; }
+p { margin: 0 0 7pt; text-align: justify; }
+ol, ul { margin: 0 0 7pt 18pt; padding: 0; } li { margin-bottom: 3pt; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 4pt; font-size: 9.5pt; }
+th, td { border: 1px solid #000; padding: 2.5pt 5pt; vertical-align: top; text-align: left; }
+th { background: #d9d9d9; font-weight: bold; }
+td.c, th.c { text-align: center; }
+.tcap { font-size: 9.5pt; font-style: italic; text-align: center; margin: 0 0 9pt; }
+.fig { margin: 6pt 0 8pt; text-align: center; page-break-inside: avoid; }
+.fig img { border: 1px solid #999; }
+.cap { font-size: 9.5pt; font-style: italic; text-align: center; margin: 3pt 0 0; }
+.code { font: 8.5pt/1.3 Consolas, "Courier New", monospace; border: 1px solid #999; padding: 5pt 7pt; margin: 3pt 0 8pt;
+  white-space: pre-wrap; page-break-inside: avoid; }
+.cover { height: 24.5cm; text-align: center; page-break-after: always; display: flex; flex-direction: column; }
+.cover .uni { font-size: 16pt; font-weight: bold; margin-top: 1.2cm; }
+.cover .fac { font-size: 13pt; margin-top: 4pt; }
+.cover .course { font-size: 12pt; margin-top: 4pt; }
+.cover .title { font-size: 22pt; font-weight: bold; color: #1f3864; margin-top: 4cm; line-height: 1.25; }
+.cover .sub { font-size: 13pt; margin-top: 10pt; }
+.cover table { width: 70%; margin: 2.2cm auto 0; font-size: 11pt; }
+.cover .date { margin-top: auto; font-size: 11pt; }
+.small { font-size: 9.5pt; }
+</style></head><body>
+
+<div class="cover">
+  <div class="uni">Alexandria University</div>
+  <div class="fac">Faculty of Computer and Data Sciences</div>
+  <div class="course">Data Visualization</div>
+  <div class="title">What Makes a Song<br>Popular on Spotify?</div>
+  <div class="sub">Power BI Project Report &ndash; Topic B (Spotify)</div>
+  <table>
+    <tr><th style="width:55%">Team member</th><th>Student ID</th></tr>
+    <tr><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+    <tr><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+  </table>
+  <p style="text-align:center;margin-top:14pt">Team: DataVizProject &nbsp;&nbsp;|&nbsp;&nbsp; File: Spotify_DataVizProject_PowerBI.pbix</p>
+  <div class="date">December 2026</div>
+</div>
+
+<h1>1. Introduction</h1>
+<p>The question of our project is: what makes a song popular on Spotify? We looked at five possible factors: genre, audio features
+(danceability, energy, valence, tempo and acousticness), the artist, explicit lyrics and featured artists. Success is measured in two
+ways: the popularity score (0 to 100) from the Spotify Tracks dataset and the number of streams from the Most Streamed Spotify Songs 2023
+dataset. We built a Power BI report with a home page and seven question pages.</p>
+<p>Our main conclusion is that there is no single ingredient that makes a hit. The genre and the artist matter most: some genres are much
+more popular than others, and streams are concentrated on a small number of artists. The audio features have only weak links with
+popularity, and songs with middle values do best. Explicit songs and songs with featured artists are slightly more popular, but the
+differences are small and they change between genres and between the two measures of success.</p>
+
+<h1>2. Data Sources</h1>
+<table>
+<tr><th style="width:24%">Dataset</th><th>Content</th><th style="width:22%">File</th><th class="c" style="width:10%">Rows</th></tr>
+<tr><td>Kaggle: Spotify Tracks Dataset</td><td>Songs from 114 genres with popularity (0-100), duration, explicit flag and audio features.</td><td>spotify_tracks.csv</td><td class="c">114,000</td></tr>
+<tr><td>Kaggle: Most Streamed Spotify Songs 2023</td><td>Total streams, number of artists, release date, playlist and chart counts, BPM, key and audio features (in %).</td><td>spotify_2023_most_streamed.csv</td><td class="c">953</td></tr>
+</table>
+<p class="tcap">Table 1: Data sources</p>
+<p>The two datasets have no shared ID. As the project description asks, we joined them on the song title and the main artist after
+simplifying both texts (lower case, removing the part in brackets such as "feat." or "Remastered", and keeping only letters and digits).
+<b>302 of the 952 most-streamed songs (31.7%) were found in the tracks dataset.</b>
+The rest are missing mostly because the tracks dataset is a sample of about 1,000 songs per genre, not the full Spotify catalogue.</p>
+
+<h1>3. Data Cleaning in Power Query</h1>
+<ol>
+<li>A text parameter <i>DataFolder</i> holds the folder of the files, and a function <i>fnReadCsv</i> reads a CSV as UTF-8 and promotes the headers.</li>
+<li><b>Tracks dataset:</b> we removed the unnamed index column, set the data types (decimals with the English locale), removed one row with no artist and the rows with popularity 0 (these are duplicate or unavailable versions of songs), and removed rows where the same track appears twice in the same genre. This left 97,706 rows (80,393 different songs). A song that belongs to two genres is kept once in each genre.</li>
+<li>We added new columns: main artist (text before the first ";"), number of artists, Solo / With featured artists, Explicit / Clean, the key name (for example "C#-Major" from the key number and mode), duration in minutes and a duration band, and bands of 0.1 for danceability, energy, valence and acousticness, and of 20 BPM for tempo.</li>
+<li><b>Most-streamed dataset:</b> we renamed the columns, removed one row where the streams column contained text instead of a number, removed the thousands separator from two columns ("1,021" to 1021), replaced blanks in the Shazam column with 0 and blank keys with "Unknown", and created a release date from the year, month and day columns.</li>
+<li>105 song or artist names had broken characters from a wrong file encoding (for example "Taylorï¿½s Version"). We removed these characters. The original letters cannot be recovered, so a few names stay incomplete (for example "Seo" for "Señorita").</li>
+<li>We ranked the songs by streams and added a Top 100 / Other songs column.</li>
+<li>For the join we wrote a function <i>fnMatchKey</i> and built the key "title|main artist" in both tables, then merged the most-streamed table with the tracks table (left outer join) and kept the highest popularity of the matching tracks.</li>
+<li>The artist names in the most-streamed list were split into one row per credited artist (table FactSongArtist), so that featured artists also get credit for a song.</li>
+<li>The dimension tables were built in Power Query: artists from both datasets with their rank by streams, genres, a key table with all 24 keys, small tables for Solo/Featured and Explicit/Clean, and a release-year table with the decade.</li>
+</ol>
+
+<h1>4. Data Model</h1>
+<p>The model is a star schema with three fact tables and six dimension tables (Figure 1), connected by 11 one-to-many relationships with a
+single filter direction. Some dimensions are shared by both datasets (artist, key, solo/featured), which lets one slicer filter both.</p>
+<ul>
+<li><b>Fact tables:</b> FactTrack (one row per track per genre, 97,706 rows), FactStream (one row per most-streamed song, 952 rows) and FactSongArtist (one row per credited artist per song).</li>
+<li><b>Dimension tables:</b> DimArtist, DimGenre, DimKey, DimCollab, DimContent and DimReleaseYear. All measures are stored in a separate table called _Measures.</li>
+</ul>
+<div class="fig"><img src="file:///D:/College%20Projects/Spotify-PowerBI-Project/docs/img/pbi-model.png" style="width:100%"><p class="cap">Figure 1: Data model in Power BI (Model view)</p></div>
+
+<h1>5. DAX Measures</h1>
+<p>We wrote 64 measures, grouped in display folders (Table 2).</p>
+<table><tr><th style="width:18%">Folder</th><th class="c" style="width:7%">No.</th><th>Measures</th></tr><tr><td>Tracks</td><td class='c'>10</td><td>Track Rows, Unique Tracks, Genres, Avg Popularity, Median Popularity, Hit Rows, Hit Rate, Genre Popularity Rank, Genre Size Rank, Avg Duration (min)</td></tr><tr><td>Audio features</td><td class='c'>11</td><td>Avg Danceability, Avg Energy, Avg Valence, Avg Acousticness, Avg Tempo, Corr Danceability, Corr Energy, Corr Valence, Corr Acousticness, Corr Tempo, Corr Instrumentalness</td></tr><tr><td>Streams and artists</td><td class='c'>13</td><td>Songs, Total Streams, Avg Streams, Median Streams, Credited Streams, Hits, Artist Rank by Streams, Artist Rank by Hits, Streams Share, Cumulative Streams Share, Top 10 Artists Share, Artists with Streams, Artists for Half of Streams</td></tr><tr><td>Explicit</td><td class='c'>6</td><td>Avg Popularity Explicit, Avg Popularity Clean, Explicit Popularity Gap, Hit Rate Explicit, Hit Rate Clean, Explicit Share</td></tr><tr><td>Featured artists</td><td class='c'>7</td><td>Avg Popularity Solo, Avg Popularity Featured, Avg Streams Solo, Avg Streams Featured, Median Streams Solo, Median Streams Featured, Featured Share of Songs</td></tr><tr><td>Hit songs</td><td class='c'>12</td><td>Avg Release Year, Avg Playlists, Avg Danceability %, Avg Energy %, Avg Valence %, Avg Acousticness %, Avg Speechiness %, Avg BPM, Top 100 Avg Streams, All Songs Avg Streams, Top 100 Avg Playlists, Top 100 Avg Release Year</td></tr><tr><td>Join and extra</td><td class='c'>4</td><td>Matched Songs, Match Rate, Avg Matched Popularity, Corr Playlists and Streams</td></tr><tr><td>Labels</td><td class='c'>1</td><td>Song Label</td></tr></table>
+<p class="tcap">Table 2: DAX measures by folder</p>
+<p><b>Running total.</b> Cumulative Streams Share adds up the streams of the artists ranked 1 to N and divides by the total. It is used for the
+Pareto curve on page 3:</p>
+<div class="code">VAR CurrentRank = MAX ( DimArtist[StreamsRank] )
+VAR Upto =
+    CALCULATE (
+        [Total Streams],
+        FILTER ( ALL ( DimArtist ), DimArtist[StreamsRank] &lt;= CurrentRank )
+    )
+RETURN
+    IF ( NOT ISBLANK ( CurrentRank ), DIVIDE ( Upto, CALCULATE ( [Total Streams], ALL ( DimArtist ) ) ) )</div>
+<p><b>Ranking.</b> Artist Rank by Streams ranks the artists by the streams of all songs they are credited on. It is also used as a filter
+(rank 10 or less) for the top-10 charts:</p>
+<div class="code">IF (
+    HASONEVALUE ( DimArtist[ArtistKey] ) &amp;&amp; NOT ISBLANK ( [Credited Streams] ),
+    RANKX ( FILTER ( ALL ( DimArtist ), NOT ISBLANK ( [Credited Streams] ) ), [Credited Streams], , DESC, SKIP )
+)</div>
+<p><b>Correlation.</b> We calculated the Pearson correlation between each audio feature and popularity in DAX:</p>
+<div class="code">VAR MeanX = AVERAGE ( FactTrack[Danceability] )
+VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+VAR Cov = SUMX ( FactTrack, ( FactTrack[Danceability] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )
+VAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Danceability] - MeanX ) ^ 2 ) )
+VAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )
+RETURN
+    DIVIDE ( Cov, SdX * SdY )</div>
+
+<h1>6. Report Pages</h1>
+<p>The report has eight pages: a home page and seven question pages, all with the same theme and layout (question header, navigation
+buttons, KPI cards with a short answer, and charts whose titles state the finding). There are 61 visuals of 9 types: cards, line, bar,
+column, scatter, table, donut, decomposition tree and slicers.</p>
+<ul>
+<li><b>Slicers:</b> lyrics (page 1), genre (page 2), release decade (page 5) and solo/featured (page 6).</li>
+<li><b>Drill-through:</b> page 3 (Artists) uses the artist as its drill-through field. Right-clicking an artist in the table on page 6 opens page 3 for that artist only.</li>
+<li><b>Custom tooltips:</b> the scatter charts on pages 2 and 7 show extra fields when hovering a point (for example the artist, release year and rank of a song).</li>
+<li><b>Buttons and bookmarks:</b> every page has navigation buttons, and page 2 has two bookmarks ("All genres" and "K-pop only").</li>
+</ul>
+<div class="fig"><img src="file:///D:/College%20Projects/Spotify-PowerBI-Project/docs/img/pbi-features.jpg" style="width:88%"><p class="cap">Figure 2: Page 2 - audio features and popularity</p></div>
+
+<h1>7. Main Findings</h1>
+<h2>Q1. Genres</h2>
+<p>After cleaning, most genres still have close to 1,000 songs because the dataset was collected as about 1,000 songs per genre
+(sertanejo has the most with 999, jazz the fewest with 318 after removing songs with popularity 0). The genres with the highest average
+popularity are pop-film (59.4), K-pop (59.22) and pop (58.37); the lowest are romance and Iranian music.
+Having more songs does not make a genre more popular.</p>
+<h2>Q2. Audio features</h2>
+<p>All five features have a very weak linear correlation with popularity: danceability +0.061, energy -0.036,
+valence -0.013, tempo -0.019 and acousticness -0.007. The line charts show why: songs with middle
+values (danceability 0.5-0.7, energy 0.4-0.7, acousticness 0.2-0.4) are the most popular, while very low or very high values are less
+popular. Inside one genre the links can be stronger; in K-pop, for example, acousticness has a correlation of -0.42.</p>
+<h2>Q3. Artists</h2>
+<table><tr><th class="c">#</th><th>Artist (streams)</th><th class="c">Streams (bn)</th><th>Artist (hits)</th><th class="c">Hits</th></tr><tr><td class='c'>1</td><td>The Weeknd</td><td class='c'>23.9</td><td>Bad Bunny</td><td class='c'>40</td></tr><tr><td class='c'>2</td><td>Bad Bunny</td><td class='c'>23.8</td><td>Taylor Swift</td><td class='c'>38</td></tr><tr><td class='c'>3</td><td>Ed Sheeran</td><td class='c'>15.3</td><td>The Weeknd</td><td class='c'>37</td></tr><tr><td class='c'>4</td><td>Taylor Swift</td><td class='c'>14.6</td><td>Kendrick Lamar</td><td class='c'>23</td></tr><tr><td class='c'>5</td><td>Harry Styles</td><td class='c'>11.6</td><td>SZA</td><td class='c'>23</td></tr><tr><td class='c'>6</td><td>Eminem</td><td class='c'>10.2</td><td>Feid</td><td class='c'>21</td></tr><tr><td class='c'>7</td><td>Dua Lipa</td><td class='c'>10.0</td><td>Drake</td><td class='c'>19</td></tr><tr><td class='c'>8</td><td>Justin Bieber</td><td class='c'>8.2</td><td>Harry Styles</td><td class='c'>17</td></tr><tr><td class='c'>9</td><td>Drake</td><td class='c'>8.0</td><td>Peso Pluma</td><td class='c'>16</td></tr><tr><td class='c'>10</td><td>BTS</td><td class='c'>7.8</td><td>Ed Sheeran</td><td class='c'>14</td></tr></table>
+<p class="tcap">Table 3: Top 10 artists by streams and by number of songs in the most-streamed list</p>
+<p>Yes, a few artists get most of the streams. The top 10 main artists earn 24% of all streams, the top 10% of
+artists (46 of 458) earn 53%, and only 40 artists together earn half of all streams.</p>
+<h2>Q4. Explicit songs</h2>
+<p>On average explicit songs do better: average popularity 42.14 against 38.41 for clean songs,
+and their hit rate (popularity 70 or more) is 10.5% against 5.1%. However, only
+about 1 song in 12 is explicit, and inside some genres the result is the opposite (for example hip-hop and K-pop).</p>
+<h2>Q5. Featured artists</h2>
+<p>The answer depends on the measure. Songs with featured artists have a slightly higher popularity (40.54 against
+38.11), but in the most-streamed list solo songs have more streams (median 334 million
+against 237 million). Most featured songs were released after 2020.</p>
+<h2>Q6. Hit songs</h2>
+<p>The top-100 songs by streams have on average 1.86 billion streams, against 514 million for
+all 952 songs, and together they earn 38% of all streams. They are older (average release year 2013 against
+2018) and appear in about four times more Spotify playlists, but their audio features are almost the same as the other
+songs (danceability 63.0% against 67.0%, energy
+64.7% against 64.3%).</p>
+<h2>Q7. Our own questions</h2>
+<p>(a) The join matched 302 songs (31.7%). (b) The number of playlists a song is in is the strongest link to
+streams that we found (r = 0.79). (c) Songs of 3 to 4 minutes have the highest average popularity, and
+very short or very long songs are less popular.</p>
+
+<h1>8. Limitations</h1>
+<ul>
+<li>The analysis shows relationships, not causes. For example, songs in many playlists get more streams, but being popular also puts a song in more playlists.</li>
+<li>The popularity score is calculated by Spotify from recent plays, so it changes over time and is not the same as total streams.</li>
+<li>The tracks dataset is a sample of about 1,000 songs per genre, so it does not show the real size of each genre on Spotify.</li>
+<li>Only about one third of the most-streamed songs could be matched by title and artist, and some names were damaged by the file encoding.</li>
+<li>The most-streamed list contains only very successful songs, so it cannot show what makes a song fail.</li>
+</ul>
+
+<h1>9. Conclusion</h1>
+<p>Popularity on Spotify is not explained by one factor. The genre and the artist have the biggest influence, and streams are concentrated on
+a small group of stars. Audio features, explicit lyrics and featured artists have only small effects, and these effects are different
+between genres and between popularity and streams.</p>
+<p class="small"><b>References:</b> Kaggle - Spotify Tracks Dataset (maharshipandya); Kaggle - Most Streamed Spotify Songs 2023
+(nelgiriyewithana); Microsoft Power BI documentation.</p>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Spotify_DataVizProject_PowerBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f4d7708c-c5c3-4bb9-9194-8a86bd62445b"
+  }
+}

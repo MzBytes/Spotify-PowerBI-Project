@@ -1,0 +1,32 @@
+/// Dimension. The 114 genres of the tracks dataset.
+table DimGenre
+	lineageTag: 1783c532-c37d-54c2-961a-b47cd3558e2f
+
+	column GenreKey
+		dataType: string
+		lineageTag: 683573fb-c217-5458-a219-c3f4b927187b
+		summarizeBy: none
+		sourceColumn: GenreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genre
+		dataType: string
+		lineageTag: 29ef9915-1eab-5085-9e0a-836016f85bfb
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimGenre = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Tracks_Clean, {"track_genre"})),
+				    Renamed = Table.RenameColumns(Source, {{"track_genre", "GenreKey"}}),
+				    AddedName = Table.AddColumn(Renamed, "Genre", each Text.Proper(Text.Replace([GenreKey], "-", " ")), type text)
+				in
+				    AddedName
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,445 @@
+/// Home of every DAX measure, grouped by question in display folders.
+table _Measures
+	lineageTag: 972843e6-749d-5e49-a52b-c4783f61bb80
+
+	/// Track x genre rows (a song in two genres counts once in each).
+	measure 'Track Rows' = COUNTROWS ( FactTrack )
+		formatString: #,0
+		displayFolder: 1 Tracks
+		lineageTag: 0e7de82e-ecf5-5d0b-a264-af38a3b4a316
+
+	/// Different songs (Spotify track IDs).
+	measure 'Unique Tracks' = DISTINCTCOUNT ( FactTrack[TrackID] )
+		formatString: #,0
+		displayFolder: 1 Tracks
+		lineageTag: ddd656c7-529e-5c29-9c90-93279fbc0820
+
+	measure Genres = DISTINCTCOUNT ( FactTrack[GenreKey] )
+		formatString: 0
+		displayFolder: 1 Tracks
+		lineageTag: 79328621-eb9e-5115-954b-97c805cf663a
+
+	/// Spotify popularity score, 0-100.
+	measure 'Avg Popularity' = AVERAGE ( FactTrack[Popularity] )
+		formatString: 0.0
+		displayFolder: 1 Tracks
+		lineageTag: 85b0a9bb-817a-53ea-8960-41e2905f27d7
+
+	measure 'Median Popularity' = MEDIAN ( FactTrack[Popularity] )
+		formatString: 0
+		displayFolder: 1 Tracks
+		lineageTag: b8230f59-1b44-5ae8-bee7-cbf086c52b3e
+
+	/// Tracks with popularity 70 or more.
+	measure 'Hit Rows' = CALCULATE ( [Track Rows], FactTrack[IsHit] = 1 ) + 0
+		formatString: #,0
+		displayFolder: 1 Tracks
+		lineageTag: 142a0c46-b6c0-548e-a3f7-a90ad8264ca7
+
+	/// Share of tracks with popularity 70+.
+	measure 'Hit Rate' = DIVIDE ( [Hit Rows], [Track Rows] )
+		formatString: 0.0%
+		displayFolder: 1 Tracks
+		lineageTag: abd0f1e0-0cad-51cd-bb18-b36889167017
+
+	/// Ranking: 1 = genre with the highest average popularity.
+	measure 'Genre Popularity Rank' =
+			IF (
+			    HASONEVALUE ( DimGenre[GenreKey] ),
+			    RANKX ( ALL ( DimGenre ), [Avg Popularity], , DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 1 Tracks
+		lineageTag: aff43cb5-27eb-5fe5-9e2d-de30fedb8579
+
+	/// Ranking: 1 = genre with the most songs.
+	measure 'Genre Size Rank' =
+			IF (
+			    HASONEVALUE ( DimGenre[GenreKey] ),
+			    RANKX ( ALL ( DimGenre ), [Track Rows], , DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 1 Tracks
+		lineageTag: 6da0f6af-4e37-5b24-9e40-760c8cb9cf99
+
+	measure 'Avg Duration (min)' = AVERAGE ( FactTrack[DurationMin] )
+		formatString: 0.00
+		displayFolder: 1 Tracks
+		lineageTag: 241ff87c-3efc-58a4-b3af-b159b0c593d4
+
+	measure 'Avg Danceability' = AVERAGE ( FactTrack[Danceability] )
+		formatString: 0.000
+		displayFolder: 2 Audio features
+		lineageTag: e0e6dcfb-e54c-53b2-ac91-9b3aa8d63c71
+
+	measure 'Avg Energy' = AVERAGE ( FactTrack[Energy] )
+		formatString: 0.000
+		displayFolder: 2 Audio features
+		lineageTag: 03d0d888-dc87-5004-acac-ca4295b39719
+
+	/// Valence = how happy/positive a song sounds (0-1).
+	measure 'Avg Valence' = AVERAGE ( FactTrack[Valence] )
+		formatString: 0.000
+		displayFolder: 2 Audio features
+		lineageTag: 626c7fac-cce1-5840-873a-bbd8bc886e98
+
+	measure 'Avg Acousticness' = AVERAGE ( FactTrack[Acousticness] )
+		formatString: 0.000
+		displayFolder: 2 Audio features
+		lineageTag: 797b18e6-b5d1-555c-a2e4-8ab44393426b
+
+	/// Beats per minute.
+	measure 'Avg Tempo' = AVERAGE ( FactTrack[Tempo] )
+		formatString: 0.0
+		displayFolder: 2 Audio features
+		lineageTag: 728fd9d3-8e9a-5fb0-a31c-7b99dd02ea0f
+
+	/// Pearson correlation with popularity (-1 to +1).
+	measure 'Corr Danceability' =
+			VAR MeanX = AVERAGE ( FactTrack[Danceability] )
+			VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+			VAR Cov = SUMX ( FactTrack, ( FactTrack[Danceability] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )
+			VAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Danceability] - MeanX ) ^ 2 ) )
+			VAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )
+			RETURN
+			    DIVIDE ( Cov, SdX * SdY )
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 2 Audio features
+		lineageTag: 1581133b-36f0-574d-94c3-6dd7f9101c52
+
+	measure 'Corr Energy' =
+			VAR MeanX = AVERAGE ( FactTrack[Energy] )
+			VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+			VAR Cov = SUMX ( FactTrack, ( FactTrack[Energy] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )
+			VAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Energy] - MeanX ) ^ 2 ) )
+			VAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )
+			RETURN
+			    DIVIDE ( Cov, SdX * SdY )
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 2 Audio features
+		lineageTag: 7403a418-9ec6-5a25-938b-6a5cb65de36e
+
+	measure 'Corr Valence' =
+			VAR MeanX = AVERAGE ( FactTrack[Valence] )
+			VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+			VAR Cov = SUMX ( FactTrack, ( FactTrack[Valence] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )
+			VAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Valence] - MeanX ) ^ 2 ) )
+			VAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )
+			RETURN
+			    DIVIDE ( Cov, SdX * SdY )
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 2 Audio features
+		lineageTag: 29907a6b-5f53-51ac-a6aa-92c7b01a4605
+
+	measure 'Corr Acousticness' =
+			VAR MeanX = AVERAGE ( FactTrack[Acousticness] )
+			VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+			VAR Cov = SUMX ( FactTrack, ( FactTrack[Acousticness] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )
+			VAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Acousticness] - MeanX ) ^ 2 ) )
+			VAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )
+			RETURN
+			    DIVIDE ( Cov, SdX * SdY )
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 2 Audio features
+		lineageTag: a0be5c32-e689-5e2d-a6dc-fa4a3d274957
+
+	measure 'Corr Tempo' =
+			VAR MeanX = AVERAGE ( FactTrack[Tempo] )
+			VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+			VAR Cov = SUMX ( FactTrack, ( FactTrack[Tempo] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )
+			VAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Tempo] - MeanX ) ^ 2 ) )
+			VAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )
+			RETURN
+			    DIVIDE ( Cov, SdX * SdY )
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 2 Audio features
+		lineageTag: ed753f38-ceb0-511c-8895-7c33b24e1e52
+
+	measure 'Corr Instrumentalness' =
+			VAR MeanX = AVERAGE ( FactTrack[Instrumentalness] )
+			VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+			VAR Cov = SUMX ( FactTrack, ( FactTrack[Instrumentalness] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )
+			VAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Instrumentalness] - MeanX ) ^ 2 ) )
+			VAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )
+			RETURN
+			    DIVIDE ( Cov, SdX * SdY )
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 2 Audio features
+		lineageTag: 8c7e3044-cad3-5c1e-b67b-8ccf10410e47
+
+	/// Songs in the 2023 most-streamed list.
+	measure Songs = COUNTROWS ( FactStream )
+		formatString: #,0
+		displayFolder: 3 Streams and artists
+		lineageTag: 75677b01-2066-58e3-8f2d-09389a505481
+
+	/// Total Spotify streams.
+	measure 'Total Streams' = SUM ( FactStream[Streams] )
+		formatString: #,0
+		displayFolder: 3 Streams and artists
+		lineageTag: ad3b1992-3bec-58bb-b6ad-c655d5b30503
+
+	/// Average streams per song.
+	measure 'Avg Streams' = AVERAGE ( FactStream[Streams] )
+		formatString: #,0
+		displayFolder: 3 Streams and artists
+		lineageTag: 2f4daddd-ab74-50e2-bac4-20fc3a69a1f7
+
+	measure 'Median Streams' = MEDIAN ( FactStream[Streams] )
+		formatString: #,0
+		displayFolder: 3 Streams and artists
+		lineageTag: 5440f4d8-5413-557b-9f5a-9dca7556c7b9
+
+	/// Streams of every song an artist is credited on (main or featured).
+	measure 'Credited Streams' = SUM ( FactSongArtist[Streams] )
+		formatString: #,0
+		displayFolder: 3 Streams and artists
+		lineageTag: 8004a040-f74d-566d-a8a5-bef492ca140b
+
+	/// Number of most-streamed songs the artist is credited on.
+	measure Hits = COUNTROWS ( FactSongArtist )
+		formatString: 0
+		displayFolder: 3 Streams and artists
+		lineageTag: b1982bbf-3ca4-5aa8-b7a3-f2726318aa5c
+
+	/// Ranking of artists by credited streams.
+	measure 'Artist Rank by Streams' =
+			IF (
+			    HASONEVALUE ( DimArtist[ArtistKey] ) && NOT ISBLANK ( [Credited Streams] ),
+			    RANKX ( FILTER ( ALL ( DimArtist ), NOT ISBLANK ( [Credited Streams] ) ), [Credited Streams], , DESC, SKIP )
+			)
+		formatString: 0
+		displayFolder: 3 Streams and artists
+		lineageTag: 8b21aab3-1a80-5689-8805-02aef73cf013
+
+	measure 'Artist Rank by Hits' =
+			IF (
+			    HASONEVALUE ( DimArtist[ArtistKey] ) && NOT ISBLANK ( [Credited Streams] ),
+			    RANKX ( FILTER ( ALL ( DimArtist ), NOT ISBLANK ( [Credited Streams] ) ), [Hits], , DESC, SKIP )
+			)
+		formatString: 0
+		displayFolder: 3 Streams and artists
+		lineageTag: f8faea67-5444-549d-981d-e784657c502c
+
+	/// Share of all streams (main artist).
+	measure 'Streams Share' = DIVIDE ( [Total Streams], CALCULATE ( [Total Streams], ALL ( DimArtist ) ) )
+		formatString: 0.0%
+		displayFolder: 3 Streams and artists
+		lineageTag: 6b29dc34-af26-5931-a7f2-3a0db409e3b1
+
+	/// Running total: share of all streams earned by the artists ranked 1 to N (Pareto curve).
+	measure 'Cumulative Streams Share' =
+			VAR CurrentRank = MAX ( DimArtist[StreamsRank] )
+			VAR Upto =
+			    CALCULATE (
+			        [Total Streams],
+			        FILTER ( ALL ( DimArtist ), DimArtist[StreamsRank] <= CurrentRank )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentRank ), DIVIDE ( Upto, CALCULATE ( [Total Streams], ALL ( DimArtist ) ) ) )
+		formatString: 0%
+		displayFolder: 3 Streams and artists
+		lineageTag: e0208513-3d09-5ba3-9679-cecc9160a55a
+
+	/// Share of streams earned by the 10 biggest main artists.
+	measure 'Top 10 Artists Share' =
+			DIVIDE (
+			    CALCULATE ( [Total Streams], FILTER ( ALL ( DimArtist ), DimArtist[StreamsRank] <= 10 ) ),
+			    CALCULATE ( [Total Streams], ALL ( DimArtist ) )
+			)
+		formatString: 0%
+		displayFolder: 3 Streams and artists
+		lineageTag: 9512ba00-6fe3-5e04-8725-11119c00f397
+
+	/// Number of different main artists.
+	measure 'Artists with Streams' = CALCULATE ( DISTINCTCOUNT ( FactStream[ArtistKey] ), ALL ( DimArtist ) )
+		formatString: 0
+		displayFolder: 3 Streams and artists
+		lineageTag: f72ccefa-0144-5e5d-a352-ec338530fe9a
+
+	/// How many main artists together earn 50% of all streams.
+	measure 'Artists for Half of Streams' =
+			MINX (
+			    FILTER ( ALL ( DimArtist ), NOT ISBLANK ( DimArtist[StreamsRank] ) && [Cumulative Streams Share] >= 0.5 ),
+			    DimArtist[StreamsRank]
+			)
+		formatString: 0
+		displayFolder: 3 Streams and artists
+		lineageTag: 89ad4379-0622-5eca-be1f-68f4470a0bf1
+
+	measure 'Avg Popularity Explicit' = CALCULATE ( [Avg Popularity], DimContent[Content] = "Explicit" )
+		formatString: 0.0
+		displayFolder: 4 Explicit
+		lineageTag: 89438aa7-06d7-5558-bb97-f98703064542
+
+	measure 'Avg Popularity Clean' = CALCULATE ( [Avg Popularity], DimContent[Content] = "Clean" )
+		formatString: 0.0
+		displayFolder: 4 Explicit
+		lineageTag: 093ec0f8-7e82-59a2-a2b1-2ad7e742ebd7
+
+	/// Positive = explicit songs are more popular.
+	measure 'Explicit Popularity Gap' = [Avg Popularity Explicit] - [Avg Popularity Clean]
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Explicit
+		lineageTag: 82d5c21c-c7ee-5678-90e7-87880f776191
+
+	measure 'Hit Rate Explicit' = CALCULATE ( [Hit Rate], DimContent[Content] = "Explicit" )
+		formatString: 0.0%
+		displayFolder: 4 Explicit
+		lineageTag: c20b24df-e992-56db-bbc3-c5a2c7456a07
+
+	measure 'Hit Rate Clean' = CALCULATE ( [Hit Rate], DimContent[Content] = "Clean" )
+		formatString: 0.0%
+		displayFolder: 4 Explicit
+		lineageTag: ef37726f-a388-541b-aa23-bf454513f915
+
+	measure 'Explicit Share' = DIVIDE ( CALCULATE ( [Track Rows], DimContent[Content] = "Explicit" ), [Track Rows] )
+		formatString: 0.0%
+		displayFolder: 4 Explicit
+		lineageTag: 0d48b83a-2278-5bab-a23b-0cee323623e6
+
+	measure 'Avg Popularity Solo' = CALCULATE ( [Avg Popularity], DimCollab[Collab] = "Solo" )
+		formatString: 0.0
+		displayFolder: 5 Featured artists
+		lineageTag: 46280b17-ad18-5d66-b12d-4c6ab0935f05
+
+	measure 'Avg Popularity Featured' = CALCULATE ( [Avg Popularity], DimCollab[Collab] = "With featured artists" )
+		formatString: 0.0
+		displayFolder: 5 Featured artists
+		lineageTag: a929e879-186c-54ce-9b9e-7c2f8e13a4b4
+
+	measure 'Avg Streams Solo' = CALCULATE ( [Avg Streams], DimCollab[Collab] = "Solo" )
+		formatString: #,0
+		displayFolder: 5 Featured artists
+		lineageTag: bc89880c-b855-5a67-8c6d-b4aaf4ac05d7
+
+	measure 'Avg Streams Featured' = CALCULATE ( [Avg Streams], DimCollab[Collab] = "With featured artists" )
+		formatString: #,0
+		displayFolder: 5 Featured artists
+		lineageTag: 704437a3-304b-5d41-a973-fda3606fe67a
+
+	measure 'Median Streams Solo' = CALCULATE ( [Median Streams], DimCollab[Collab] = "Solo" )
+		formatString: #,0
+		displayFolder: 5 Featured artists
+		lineageTag: 68af879d-944f-51ad-8110-66840120fe4d
+
+	measure 'Median Streams Featured' = CALCULATE ( [Median Streams], DimCollab[Collab] = "With featured artists" )
+		formatString: #,0
+		displayFolder: 5 Featured artists
+		lineageTag: 4f9813f6-f4c5-5c00-9ced-fddea4cfa133
+
+	measure 'Featured Share of Songs' = DIVIDE ( CALCULATE ( [Songs], DimCollab[Collab] = "With featured artists" ), [Songs] )
+		formatString: 0%
+		displayFolder: 5 Featured artists
+		lineageTag: 411963b2-f4ca-5003-8f57-afd559d3dff9
+
+	measure 'Avg Release Year' = AVERAGE ( FactStream[ReleaseYear] )
+		formatString: 0
+		displayFolder: 6 Hit songs
+		lineageTag: 79f36b2e-7f0c-5add-95e7-99e3853ddd52
+
+	/// Average number of Spotify playlists a song is in.
+	measure 'Avg Playlists' = AVERAGE ( FactStream[SpotifyPlaylists] )
+		formatString: #,0
+		displayFolder: 6 Hit songs
+		lineageTag: 8f87646d-190f-5ffa-ae06-e3c35001e7e3
+
+	measure 'Avg Danceability %' = AVERAGE ( FactStream[Danceability] )
+		formatString: 0.0
+		displayFolder: 6 Hit songs
+		lineageTag: cb2ce1f8-f37e-5c9c-9839-35120e9589cd
+
+	measure 'Avg Energy %' = AVERAGE ( FactStream[Energy] )
+		formatString: 0.0
+		displayFolder: 6 Hit songs
+		lineageTag: f1f22d05-b79c-54f9-a29b-3056833f865a
+
+	measure 'Avg Valence %' = AVERAGE ( FactStream[Valence] )
+		formatString: 0.0
+		displayFolder: 6 Hit songs
+		lineageTag: ee891e59-74ab-554e-b2a7-54c33ec3f474
+
+	measure 'Avg Acousticness %' = AVERAGE ( FactStream[Acousticness] )
+		formatString: 0.0
+		displayFolder: 6 Hit songs
+		lineageTag: 8df72aea-0765-5469-8aa8-1d8ec2bd260e
+
+	measure 'Avg Speechiness %' = AVERAGE ( FactStream[Speechiness] )
+		formatString: 0.0
+		displayFolder: 6 Hit songs
+		lineageTag: c8526f4e-8133-5e5b-8bc0-a88f9ca95b19
+
+	measure 'Avg BPM' = AVERAGE ( FactStream[BPM] )
+		formatString: 0.0
+		displayFolder: 6 Hit songs
+		lineageTag: bb05f8e4-c333-5a58-8571-c2182b0f40b2
+
+	measure 'Top 100 Avg Streams' = CALCULATE ( [Avg Streams], FactStream[HitGroup] = "Top 100" )
+		formatString: #,0
+		displayFolder: 6 Hit songs
+		lineageTag: 16b14ad5-077d-5bce-ad77-2dac2796a886
+
+	measure 'All Songs Avg Streams' = CALCULATE ( [Avg Streams], ALL ( FactStream[HitGroup] ) )
+		formatString: #,0
+		displayFolder: 6 Hit songs
+		lineageTag: b7a0437b-54eb-547f-9c9a-85d5fb787cdc
+
+	measure 'Top 100 Avg Playlists' = CALCULATE ( [Avg Playlists], FactStream[HitGroup] = "Top 100" )
+		formatString: #,0
+		displayFolder: 6 Hit songs
+		lineageTag: d7d75624-b805-5f44-8799-b69d7b86d28e
+
+	measure 'Top 100 Avg Release Year' = CALCULATE ( [Avg Release Year], FactStream[HitGroup] = "Top 100" )
+		formatString: 0
+		displayFolder: 6 Hit songs
+		lineageTag: dd457036-f033-58d0-9b5b-e66ce4a6b1f6
+
+	/// Most-streamed songs found in the tracks dataset (title + main artist).
+	measure 'Matched Songs' = CALCULATE ( [Songs], FactStream[Matched] = 1 ) + 0
+		formatString: 0
+		displayFolder: 7 Join and extra
+		lineageTag: 5650ffe8-b074-5948-8a23-50b9c12ef6f2
+
+	measure 'Match Rate' = DIVIDE ( [Matched Songs], [Songs] )
+		formatString: 0.0%
+		displayFolder: 7 Join and extra
+		lineageTag: 92786963-230f-503a-b22f-a4c1d8c9779b
+
+	measure 'Avg Matched Popularity' = AVERAGE ( FactStream[MatchedPopularity] )
+		formatString: 0.0
+		displayFolder: 7 Join and extra
+		lineageTag: 1796d209-37f2-56b6-bcc7-778c6976f061
+
+	/// Pearson correlation between playlist count and streams.
+	measure 'Corr Playlists and Streams' =
+			VAR MeanX = AVERAGE ( FactStream[SpotifyPlaylists] )
+			VAR MeanY = AVERAGE ( FactStream[Streams] )
+			VAR Cov = SUMX ( FactStream, ( FactStream[SpotifyPlaylists] - MeanX ) * ( FactStream[Streams] - MeanY ) )
+			VAR SdX = SQRT ( SUMX ( FactStream, ( FactStream[SpotifyPlaylists] - MeanX ) ^ 2 ) )
+			VAR SdY = SQRT ( SUMX ( FactStream, ( FactStream[Streams] - MeanY ) ^ 2 ) )
+			RETURN
+			    DIVIDE ( Cov, SdX * SdY )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 7 Join and extra
+		lineageTag: b393f7f8-f4f0-597a-979b-9fc9a1dd6abb
+
+	/// Used in tooltips.
+	measure 'Song Label' = SELECTEDVALUE ( FactStream[Track] ) & " - " & SELECTEDVALUE ( FactStream[Artists] )
+		displayFolder: 9 Labels
+		lineageTag: 6715f54e-2dd4-51be-81c3-d8fd6eab0575
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: ff966b1f-56b2-55e1-8a9c-039f30b06c26
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+
+	annotation PBI_ResultType = Table
+

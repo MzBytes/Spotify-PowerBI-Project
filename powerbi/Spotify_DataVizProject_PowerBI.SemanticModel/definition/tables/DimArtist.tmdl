@@ -1,0 +1,48 @@
+/// Dimension. One row per artist (both datasets), with the artist's rank by total streams as main artist.
+table DimArtist
+	lineageTag: 628af62e-0020-525b-a3dd-107cd7d3d9f6
+
+	column ArtistKey
+		dataType: string
+		lineageTag: a90fac32-744f-5263-844a-27f804c62320
+		summarizeBy: none
+		sourceColumn: ArtistKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Artist
+		dataType: string
+		lineageTag: 3c4c8a13-0fc3-5316-b7f1-03d1140e0357
+		summarizeBy: none
+		sourceColumn: Artist
+
+		annotation SummarizationSetBy = Automatic
+
+	column StreamsRank
+		dataType: int64
+		lineageTag: c07c9e5e-41c3-52d0-9580-e2606a9fa4a9
+		summarizeBy: none
+		sourceColumn: StreamsRank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimArtist = m
+		mode: import
+		source =
+				let
+				    FromStreams = Table.RenameColumns(Table.SelectColumns(FactSongArtist, {"ArtistKey", "ArtistName"}), {{"ArtistName", "Artist"}}),
+				    FromStreamsMain = Table.RenameColumns(Table.SelectColumns(Streams_Clean, {"ArtistKey", "PrimaryArtist"}), {{"PrimaryArtist", "Artist"}}),
+				    FromTracks = Table.RenameColumns(Table.SelectColumns(Tracks_Clean, {"ArtistKey", "PrimaryArtist"}), {{"PrimaryArtist", "Artist"}}),
+				    // streams names first so their spelling wins when both datasets have the artist
+				    Combined = Table.Combine({FromStreams, FromStreamsMain, FromTracks}),
+				    Grouped = Table.Group(Combined, {"ArtistKey"}, {{"Artist", each List.First([Artist]), type text}}),
+				    MainStreams = Table.Group(Streams_Clean, {"ArtistKey"}, {{"MainStreams", each List.Sum([Streams]), Int64.Type}}),
+				    SortedStreams = Table.Sort(MainStreams, {{"MainStreams", Order.Descending}}),
+				    Ranked = Table.AddIndexColumn(SortedStreams, "StreamsRank", 1, 1, Int64.Type),
+				    Merged = Table.ExpandTableColumn(Table.NestedJoin(Grouped, {"ArtistKey"}, Ranked, {"ArtistKey"}, "R", JoinKind.LeftOuter), "R", {"StreamsRank"}),
+				    Typed = Table.TransformColumnTypes(Merged, {{"StreamsRank", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

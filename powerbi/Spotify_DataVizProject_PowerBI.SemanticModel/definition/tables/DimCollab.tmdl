@@ -1,0 +1,32 @@
+/// Dimension. Solo song or song with featured artists (shared by both datasets).
+table DimCollab
+	lineageTag: 32486cd1-967a-53c9-83b4-9bcc574468f0
+
+	column Collab
+		dataType: string
+		lineageTag: 24f3021e-db9a-5b5c-ab54-5ac8ae512cb1
+		summarizeBy: none
+		sourceColumn: Collab
+		sortByColumn: CollabOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column CollabOrder
+		dataType: int64
+		isHidden
+		lineageTag: 7f9dbfaf-ef70-5a5e-882b-c435ff3ba2d8
+		summarizeBy: none
+		sourceColumn: CollabOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCollab = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Collab = text, CollabOrder = Int64.Type], {{"Solo", 1}, {"With featured artists", 2}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

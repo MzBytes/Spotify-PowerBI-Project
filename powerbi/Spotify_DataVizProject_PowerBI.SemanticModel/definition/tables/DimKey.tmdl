@@ -1,0 +1,49 @@
+/// Dimension. Musical key and mode (shared by both datasets).
+table DimKey
+	lineageTag: 694e6df9-3687-5d3e-9a84-b3801b8e0146
+
+	column KeyKey
+		dataType: string
+		lineageTag: 70212996-fc60-586e-ac49-236a8b3ebd55
+		summarizeBy: none
+		sourceColumn: KeyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Note
+		dataType: string
+		lineageTag: e452746f-e99c-5282-ae13-230376072408
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mode
+		dataType: string
+		lineageTag: da6149c3-8db3-5b89-b742-43993b4ab412
+		summarizeBy: none
+		sourceColumn: Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyOrder
+		dataType: int64
+		isHidden
+		lineageTag: 9f4a2dd0-02d6-5480-a7dc-90a0e9624315
+		summarizeBy: none
+		sourceColumn: KeyOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimKey = m
+		mode: import
+		source =
+				let
+				    Notes = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"},
+				    Rows = List.Combine(List.Transform({0..11}, (i) => {{Notes{i} & "-Major", Notes{i}, "Major", i * 2 + 1}, {Notes{i} & "-Minor", Notes{i}, "Minor", i * 2 + 2}})),
+				    AsTable = #table(type table [KeyKey = text, Note = text, Mode = text, KeyOrder = Int64.Type], Rows & {{"Unknown", "Unknown", "Unknown", 99}})
+				in
+				    AsTable
+
+	annotation PBI_ResultType = Table
+

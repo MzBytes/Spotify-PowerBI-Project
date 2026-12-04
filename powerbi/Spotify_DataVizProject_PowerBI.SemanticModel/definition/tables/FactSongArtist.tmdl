@@ -1,0 +1,80 @@
+/// Fact table. One row per credited artist per most-streamed song (a song with 3 artists gives 3 rows).
+table FactSongArtist
+	lineageTag: bb1e7f9d-36a5-557b-869a-c6a87c35dc1d
+
+	column SongArtistKey
+		dataType: int64
+		isHidden
+		lineageTag: 07b84a39-e0a5-54d4-8a45-fb49eba44d8a
+		summarizeBy: none
+		sourceColumn: SongArtistKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rank
+		dataType: int64
+		lineageTag: 7fe2fc64-f90c-5fd3-879c-c453033ab713
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Track
+		dataType: string
+		lineageTag: f28927f2-d88b-5565-a7b6-059b5bf2e64a
+		summarizeBy: none
+		sourceColumn: Track
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArtistName
+		dataType: string
+		lineageTag: 87c94940-833a-5e3a-a940-28963f0d0574
+		summarizeBy: none
+		sourceColumn: ArtistName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArtistKey
+		dataType: string
+		isHidden
+		lineageTag: 2b5fa741-0b4d-569b-bba3-1e28904f87c3
+		summarizeBy: none
+		sourceColumn: ArtistKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReleaseYear
+		dataType: int64
+		lineageTag: e849b0ca-4c42-53a8-a511-352d9c8b242a
+		summarizeBy: none
+		sourceColumn: ReleaseYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Streams
+		dataType: int64
+		formatString: #,0
+		lineageTag: 15f4f147-b075-594c-af21-51a608e0c9a2
+		summarizeBy: sum
+		sourceColumn: Streams
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSongArtist = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(Streams_Clean, {"Rank", "Track", "Artists", "ReleaseYear", "Streams"}),
+				    AddedList = Table.AddColumn(Source, "ArtistName", each List.Transform(Text.Split([Artists], ","), Text.Trim)),
+				    Expanded = Table.ExpandListColumn(AddedList, "ArtistName"),
+				    RemovedEmpty = Table.SelectRows(Expanded, each [ArtistName] <> null and [ArtistName] <> ""),
+				    AddedKey = Table.AddColumn(RemovedEmpty, "ArtistKey", each let k = fnMatchKey([ArtistName]) in if k = "" then Text.Lower([ArtistName]) else k, type text),
+				    Removed = Table.RemoveColumns(AddedKey, {"Artists"}),
+				    Typed = Table.TransformColumnTypes(Removed, {{"ArtistName", type text}}),
+				    AddedIndex = Table.AddIndexColumn(Typed, "SongArtistKey", 1, 1, Int64.Type)
+				in
+				    AddedIndex
+
+	annotation PBI_ResultType = Table
+

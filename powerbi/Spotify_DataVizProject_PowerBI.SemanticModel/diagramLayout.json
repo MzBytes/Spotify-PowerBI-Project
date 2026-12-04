@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 4.8000001907348633
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 20,
+            "y": 420
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "972843e6-749d-5e49-a52b-c4783f61bb80",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 310,
+            "y": 220
+          },
+          "nodeIndex": "DimArtist",
+          "nodeLineageTag": "628af62e-0020-525b-a3dd-107cd7d3d9f6",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 890,
+            "y": 20
+          },
+          "nodeIndex": "DimCollab",
+          "nodeLineageTag": "32486cd1-967a-53c9-83b4-9bcc574468f0",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 310,
+            "y": 20
+          },
+          "nodeIndex": "DimContent",
+          "nodeLineageTag": "5874626f-2558-5f2d-a359-c618e4d44c4d",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 20
+          },
+          "nodeIndex": "DimGenre",
+          "nodeLineageTag": "1783c532-c37d-54c2-961a-b47cd3558e2f",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 600,
+            "y": 20
+          },
+          "nodeIndex": "DimKey",
+          "nodeLineageTag": "694e6df9-3687-5d3e-9a84-b3801b8e0146",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 600,
+            "y": 420
+          },
+          "nodeIndex": "DimReleaseYear",
+          "nodeLineageTag": "75b805cb-49b2-506b-9191-f2b629d1eac7",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 890,
+            "y": 220
+          },
+          "nodeIndex": "FactSongArtist",
+          "nodeLineageTag": "bb1e7f9d-36a5-557b-869a-c6a87c35dc1d",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 600,
+            "y": 220
+          },
+          "nodeIndex": "FactStream",
+          "nodeLineageTag": "3ef1608e-2e9f-54f4-8008-475ece5d0f2b",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 220
+          },
+          "nodeIndex": "FactTrack",
+          "nodeLineageTag": "f0952832-1d39-5f6d-ae75-c0e5638dc991",
+          "size": {
+            "height": 150,
+            "width": 250
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

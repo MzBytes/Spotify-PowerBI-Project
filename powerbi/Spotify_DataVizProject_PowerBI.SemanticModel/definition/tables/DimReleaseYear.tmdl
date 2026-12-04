@@ -1,0 +1,42 @@
+/// Dimension. Release years of the most-streamed songs, with the decade.
+table DimReleaseYear
+	lineageTag: 75b805cb-49b2-506b-9191-f2b629d1eac7
+
+	column ReleaseYear
+		dataType: int64
+		lineageTag: 3a4ce513-b1ae-5a0a-8fea-a041434ec01c
+		summarizeBy: none
+		sourceColumn: ReleaseYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decade
+		dataType: string
+		lineageTag: 521f9c22-2646-5d80-9a4e-45c3e7909d20
+		summarizeBy: none
+		sourceColumn: Decade
+		sortByColumn: DecadeOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column DecadeOrder
+		dataType: int64
+		isHidden
+		lineageTag: 544dbd49-0a61-5882-b895-b996c2c339f6
+		summarizeBy: none
+		sourceColumn: DecadeOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimReleaseYear = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromList({1930..2023}, Splitter.SplitByNothing(), type table [ReleaseYear = Int64.Type]),
+				    AddedDecadeOrder = Table.AddColumn(Source, "DecadeOrder", each Number.RoundDown([ReleaseYear] / 10) * 10, Int64.Type),
+				    AddedDecade = Table.AddColumn(AddedDecadeOrder, "Decade", each Text.From([DecadeOrder]) & "s", type text)
+				in
+				    AddedDecade
+
+	annotation PBI_ResultType = Table
+

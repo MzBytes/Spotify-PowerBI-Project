@@ -1,0 +1,450 @@
+[
+ {
+  "folder": "1 Tracks",
+  "name": "Track Rows",
+  "format": "#,0",
+  "dax": "COUNTROWS ( FactTrack )",
+  "description": "Track x genre rows (a song in two genres counts once in each)."
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Unique Tracks",
+  "format": "#,0",
+  "dax": "DISTINCTCOUNT ( FactTrack[TrackID] )",
+  "description": "Different songs (Spotify track IDs)."
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Genres",
+  "format": "0",
+  "dax": "DISTINCTCOUNT ( FactTrack[GenreKey] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Avg Popularity",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactTrack[Popularity] )",
+  "description": "Spotify popularity score, 0-100."
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Median Popularity",
+  "format": "0",
+  "dax": "MEDIAN ( FactTrack[Popularity] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Hit Rows",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Track Rows], FactTrack[IsHit] = 1 ) + 0",
+  "description": "Tracks with popularity 70 or more."
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Hit Rate",
+  "format": "0.0%",
+  "dax": "DIVIDE ( [Hit Rows], [Track Rows] )",
+  "description": "Share of tracks with popularity 70+."
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Genre Popularity Rank",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimGenre[GenreKey] ),\n    RANKX ( ALL ( DimGenre ), [Avg Popularity], , DESC, DENSE )\n)",
+  "description": "Ranking: 1 = genre with the highest average popularity."
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Genre Size Rank",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimGenre[GenreKey] ),\n    RANKX ( ALL ( DimGenre ), [Track Rows], , DESC, DENSE )\n)",
+  "description": "Ranking: 1 = genre with the most songs."
+ },
+ {
+  "folder": "1 Tracks",
+  "name": "Avg Duration (min)",
+  "format": "0.00",
+  "dax": "AVERAGE ( FactTrack[DurationMin] )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Avg Danceability",
+  "format": "0.000",
+  "dax": "AVERAGE ( FactTrack[Danceability] )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Avg Energy",
+  "format": "0.000",
+  "dax": "AVERAGE ( FactTrack[Energy] )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Avg Valence",
+  "format": "0.000",
+  "dax": "AVERAGE ( FactTrack[Valence] )",
+  "description": "Valence = how happy/positive a song sounds (0-1)."
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Avg Acousticness",
+  "format": "0.000",
+  "dax": "AVERAGE ( FactTrack[Acousticness] )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Avg Tempo",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactTrack[Tempo] )",
+  "description": "Beats per minute."
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Corr Danceability",
+  "format": "+0.000;-0.000;0.000",
+  "dax": "VAR MeanX = AVERAGE ( FactTrack[Danceability] )\nVAR MeanY = AVERAGE ( FactTrack[Popularity] )\nVAR Cov = SUMX ( FactTrack, ( FactTrack[Danceability] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )\nVAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Danceability] - MeanX ) ^ 2 ) )\nVAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )\nRETURN\n    DIVIDE ( Cov, SdX * SdY )",
+  "description": "Pearson correlation with popularity (-1 to +1)."
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Corr Energy",
+  "format": "+0.000;-0.000;0.000",
+  "dax": "VAR MeanX = AVERAGE ( FactTrack[Energy] )\nVAR MeanY = AVERAGE ( FactTrack[Popularity] )\nVAR Cov = SUMX ( FactTrack, ( FactTrack[Energy] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )\nVAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Energy] - MeanX ) ^ 2 ) )\nVAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )\nRETURN\n    DIVIDE ( Cov, SdX * SdY )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Corr Valence",
+  "format": "+0.000;-0.000;0.000",
+  "dax": "VAR MeanX = AVERAGE ( FactTrack[Valence] )\nVAR MeanY = AVERAGE ( FactTrack[Popularity] )\nVAR Cov = SUMX ( FactTrack, ( FactTrack[Valence] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )\nVAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Valence] - MeanX ) ^ 2 ) )\nVAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )\nRETURN\n    DIVIDE ( Cov, SdX * SdY )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Corr Acousticness",
+  "format": "+0.000;-0.000;0.000",
+  "dax": "VAR MeanX = AVERAGE ( FactTrack[Acousticness] )\nVAR MeanY = AVERAGE ( FactTrack[Popularity] )\nVAR Cov = SUMX ( FactTrack, ( FactTrack[Acousticness] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )\nVAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Acousticness] - MeanX ) ^ 2 ) )\nVAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )\nRETURN\n    DIVIDE ( Cov, SdX * SdY )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Corr Tempo",
+  "format": "+0.000;-0.000;0.000",
+  "dax": "VAR MeanX = AVERAGE ( FactTrack[Tempo] )\nVAR MeanY = AVERAGE ( FactTrack[Popularity] )\nVAR Cov = SUMX ( FactTrack, ( FactTrack[Tempo] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )\nVAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Tempo] - MeanX ) ^ 2 ) )\nVAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )\nRETURN\n    DIVIDE ( Cov, SdX * SdY )",
+  "description": ""
+ },
+ {
+  "folder": "2 Audio features",
+  "name": "Corr Instrumentalness",
+  "format": "+0.000;-0.000;0.000",
+  "dax": "VAR MeanX = AVERAGE ( FactTrack[Instrumentalness] )\nVAR MeanY = AVERAGE ( FactTrack[Popularity] )\nVAR Cov = SUMX ( FactTrack, ( FactTrack[Instrumentalness] - MeanX ) * ( FactTrack[Popularity] - MeanY ) )\nVAR SdX = SQRT ( SUMX ( FactTrack, ( FactTrack[Instrumentalness] - MeanX ) ^ 2 ) )\nVAR SdY = SQRT ( SUMX ( FactTrack, ( FactTrack[Popularity] - MeanY ) ^ 2 ) )\nRETURN\n    DIVIDE ( Cov, SdX * SdY )",
+  "description": ""
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Songs",
+  "format": "#,0",
+  "dax": "COUNTROWS ( FactStream )",
+  "description": "Songs in the 2023 most-streamed list."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Total Streams",
+  "format": "#,0",
+  "dax": "SUM ( FactStream[Streams] )",
+  "description": "Total Spotify streams."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Avg Streams",
+  "format": "#,0",
+  "dax": "AVERAGE ( FactStream[Streams] )",
+  "description": "Average streams per song."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Median Streams",
+  "format": "#,0",
+  "dax": "MEDIAN ( FactStream[Streams] )",
+  "description": ""
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Credited Streams",
+  "format": "#,0",
+  "dax": "SUM ( FactSongArtist[Streams] )",
+  "description": "Streams of every song an artist is credited on (main or featured)."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Hits",
+  "format": "0",
+  "dax": "COUNTROWS ( FactSongArtist )",
+  "description": "Number of most-streamed songs the artist is credited on."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Artist Rank by Streams",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimArtist[ArtistKey] ) && NOT ISBLANK ( [Credited Streams] ),\n    RANKX ( FILTER ( ALL ( DimArtist ), NOT ISBLANK ( [Credited Streams] ) ), [Credited Streams], , DESC, SKIP )\n)",
+  "description": "Ranking of artists by credited streams."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Artist Rank by Hits",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimArtist[ArtistKey] ) && NOT ISBLANK ( [Credited Streams] ),\n    RANKX ( FILTER ( ALL ( DimArtist ), NOT ISBLANK ( [Credited Streams] ) ), [Hits], , DESC, SKIP )\n)",
+  "description": ""
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Streams Share",
+  "format": "0.0%",
+  "dax": "DIVIDE ( [Total Streams], CALCULATE ( [Total Streams], ALL ( DimArtist ) ) )",
+  "description": "Share of all streams (main artist)."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Cumulative Streams Share",
+  "format": "0%",
+  "dax": "VAR CurrentRank = MAX ( DimArtist[StreamsRank] )\nVAR Upto =\n    CALCULATE (\n        [Total Streams],\n        FILTER ( ALL ( DimArtist ), DimArtist[StreamsRank] <= CurrentRank )\n    )\nRETURN\n    IF ( NOT ISBLANK ( CurrentRank ), DIVIDE ( Upto, CALCULATE ( [Total Streams], ALL ( DimArtist ) ) ) )",
+  "description": "Running total: share of all streams earned by the artists ranked 1 to N (Pareto curve)."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Top 10 Artists Share",
+  "format": "0%",
+  "dax": "DIVIDE (\n    CALCULATE ( [Total Streams], FILTER ( ALL ( DimArtist ), DimArtist[StreamsRank] <= 10 ) ),\n    CALCULATE ( [Total Streams], ALL ( DimArtist ) )\n)",
+  "description": "Share of streams earned by the 10 biggest main artists."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Artists with Streams",
+  "format": "0",
+  "dax": "CALCULATE ( DISTINCTCOUNT ( FactStream[ArtistKey] ), ALL ( DimArtist ) )",
+  "description": "Number of different main artists."
+ },
+ {
+  "folder": "3 Streams and artists",
+  "name": "Artists for Half of Streams",
+  "format": "0",
+  "dax": "MINX (\n    FILTER ( ALL ( DimArtist ), NOT ISBLANK ( DimArtist[StreamsRank] ) && [Cumulative Streams Share] >= 0.5 ),\n    DimArtist[StreamsRank]\n)",
+  "description": "How many main artists together earn 50% of all streams."
+ },
+ {
+  "folder": "4 Explicit",
+  "name": "Avg Popularity Explicit",
+  "format": "0.0",
+  "dax": "CALCULATE ( [Avg Popularity], DimContent[Content] = \"Explicit\" )",
+  "description": ""
+ },
+ {
+  "folder": "4 Explicit",
+  "name": "Avg Popularity Clean",
+  "format": "0.0",
+  "dax": "CALCULATE ( [Avg Popularity], DimContent[Content] = \"Clean\" )",
+  "description": ""
+ },
+ {
+  "folder": "4 Explicit",
+  "name": "Explicit Popularity Gap",
+  "format": "+0.0;-0.0;0.0",
+  "dax": "[Avg Popularity Explicit] - [Avg Popularity Clean]",
+  "description": "Positive = explicit songs are more popular."
+ },
+ {
+  "folder": "4 Explicit",
+  "name": "Hit Rate Explicit",
+  "format": "0.0%",
+  "dax": "CALCULATE ( [Hit Rate], DimContent[Content] = \"Explicit\" )",
+  "description": ""
+ },
+ {
+  "folder": "4 Explicit",
+  "name": "Hit Rate Clean",
+  "format": "0.0%",
+  "dax": "CALCULATE ( [Hit Rate], DimContent[Content] = \"Clean\" )",
+  "description": ""
+ },
+ {
+  "folder": "4 Explicit",
+  "name": "Explicit Share",
+  "format": "0.0%",
+  "dax": "DIVIDE ( CALCULATE ( [Track Rows], DimContent[Content] = \"Explicit\" ), [Track Rows] )",
+  "description": ""
+ },
+ {
+  "folder": "5 Featured artists",
+  "name": "Avg Popularity Solo",
+  "format": "0.0",
+  "dax": "CALCULATE ( [Avg Popularity], DimCollab[Collab] = \"Solo\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Featured artists",
+  "name": "Avg Popularity Featured",
+  "format": "0.0",
+  "dax": "CALCULATE ( [Avg Popularity], DimCollab[Collab] = \"With featured artists\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Featured artists",
+  "name": "Avg Streams Solo",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Avg Streams], DimCollab[Collab] = \"Solo\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Featured artists",
+  "name": "Avg Streams Featured",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Avg Streams], DimCollab[Collab] = \"With featured artists\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Featured artists",
+  "name": "Median Streams Solo",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Median Streams], DimCollab[Collab] = \"Solo\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Featured artists",
+  "name": "Median Streams Featured",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Median Streams], DimCollab[Collab] = \"With featured artists\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Featured artists",
+  "name": "Featured Share of Songs",
+  "format": "0%",
+  "dax": "DIVIDE ( CALCULATE ( [Songs], DimCollab[Collab] = \"With featured artists\" ), [Songs] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg Release Year",
+  "format": "0",
+  "dax": "AVERAGE ( FactStream[ReleaseYear] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg Playlists",
+  "format": "#,0",
+  "dax": "AVERAGE ( FactStream[SpotifyPlaylists] )",
+  "description": "Average number of Spotify playlists a song is in."
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg Danceability %",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactStream[Danceability] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg Energy %",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactStream[Energy] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg Valence %",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactStream[Valence] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg Acousticness %",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactStream[Acousticness] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg Speechiness %",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactStream[Speechiness] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Avg BPM",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactStream[BPM] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Top 100 Avg Streams",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Avg Streams], FactStream[HitGroup] = \"Top 100\" )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "All Songs Avg Streams",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Avg Streams], ALL ( FactStream[HitGroup] ) )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Top 100 Avg Playlists",
+  "format": "#,0",
+  "dax": "CALCULATE ( [Avg Playlists], FactStream[HitGroup] = \"Top 100\" )",
+  "description": ""
+ },
+ {
+  "folder": "6 Hit songs",
+  "name": "Top 100 Avg Release Year",
+  "format": "0",
+  "dax": "CALCULATE ( [Avg Release Year], FactStream[HitGroup] = \"Top 100\" )",
+  "description": ""
+ },
+ {
+  "folder": "7 Join and extra",
+  "name": "Matched Songs",
+  "format": "0",
+  "dax": "CALCULATE ( [Songs], FactStream[Matched] = 1 ) + 0",
+  "description": "Most-streamed songs found in the tracks dataset (title + main artist)."
+ },
+ {
+  "folder": "7 Join and extra",
+  "name": "Match Rate",
+  "format": "0.0%",
+  "dax": "DIVIDE ( [Matched Songs], [Songs] )",
+  "description": ""
+ },
+ {
+  "folder": "7 Join and extra",
+  "name": "Avg Matched Popularity",
+  "format": "0.0",
+  "dax": "AVERAGE ( FactStream[MatchedPopularity] )",
+  "description": ""
+ },
+ {
+  "folder": "7 Join and extra",
+  "name": "Corr Playlists and Streams",
+  "format": "+0.00;-0.00;0.00",
+  "dax": "VAR MeanX = AVERAGE ( FactStream[SpotifyPlaylists] )\nVAR MeanY = AVERAGE ( FactStream[Streams] )\nVAR Cov = SUMX ( FactStream, ( FactStream[SpotifyPlaylists] - MeanX ) * ( FactStream[Streams] - MeanY ) )\nVAR SdX = SQRT ( SUMX ( FactStream, ( FactStream[SpotifyPlaylists] - MeanX ) ^ 2 ) )\nVAR SdY = SQRT ( SUMX ( FactStream, ( FactStream[Streams] - MeanY ) ^ 2 ) )\nRETURN\n    DIVIDE ( Cov, SdX * SdY )",
+  "description": "Pearson correlation between playlist count and streams."
+ },
+ {
+  "folder": "9 Labels",
+  "name": "Song Label",
+  "format": null,
+  "dax": "SELECTEDVALUE ( FactStream[Track] ) & \" - \" & SELECTEDVALUE ( FactStream[Artists] )",
+  "description": "Used in tooltips."
+ }
+]

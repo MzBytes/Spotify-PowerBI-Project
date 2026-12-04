@@ -1,0 +1,288 @@
+/// Fact table. One row per track per genre (Spotify Tracks Dataset after cleaning, 97,706 rows).
+table FactTrack
+	lineageTag: f0952832-1d39-5f6d-ae75-c0e5638dc991
+
+	column TrackRowKey
+		dataType: int64
+		isHidden
+		lineageTag: 69a7f352-3c18-5510-ab8a-f3e515736fee
+		summarizeBy: none
+		sourceColumn: TrackRowKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrackID
+		dataType: string
+		lineageTag: 2f859437-9534-5b79-8cee-71d707c2bc69
+		summarizeBy: none
+		sourceColumn: TrackID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Track
+		dataType: string
+		lineageTag: d1279e1c-ee37-5727-b7de-c3835628ce2c
+		summarizeBy: none
+		sourceColumn: Track
+
+		annotation SummarizationSetBy = Automatic
+
+	column Album
+		dataType: string
+		lineageTag: cf8ed6f7-c880-58eb-a59e-99522e55efb2
+		summarizeBy: none
+		sourceColumn: Album
+
+		annotation SummarizationSetBy = Automatic
+
+	column Artists
+		dataType: string
+		lineageTag: 6762268c-bc39-5a99-93a1-cf3450a599ee
+		summarizeBy: none
+		sourceColumn: Artists
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArtistKey
+		dataType: string
+		isHidden
+		lineageTag: f2b130b1-73e5-5520-83f8-0e6f986cae9d
+		summarizeBy: none
+		sourceColumn: ArtistKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GenreKey
+		dataType: string
+		isHidden
+		lineageTag: e7cf7350-7b2a-5902-a35b-b30e752039a6
+		summarizeBy: none
+		sourceColumn: GenreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyKey
+		dataType: string
+		isHidden
+		lineageTag: f836cd3c-8203-54ee-a073-57a320c8fe49
+		summarizeBy: none
+		sourceColumn: KeyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Collab
+		dataType: string
+		isHidden
+		lineageTag: f712b7de-6297-5396-844a-380fb10ab002
+		summarizeBy: none
+		sourceColumn: Collab
+
+		annotation SummarizationSetBy = Automatic
+
+	column Content
+		dataType: string
+		isHidden
+		lineageTag: 26d44a38-0702-5491-af43-9b683afd9884
+		summarizeBy: none
+		sourceColumn: Content
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchKey
+		dataType: string
+		isHidden
+		lineageTag: 7955b755-5231-52db-a4c9-a7637bca37a3
+		summarizeBy: none
+		sourceColumn: MatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Popularity
+		dataType: int64
+		lineageTag: ab8fde20-6206-530a-8194-803ae2184203
+		summarizeBy: average
+		sourceColumn: Popularity
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHit
+		dataType: int64
+		lineageTag: 37d3545a-a800-53ab-9bf8-b4e7a78a023d
+		summarizeBy: sum
+		sourceColumn: IsHit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArtistCount
+		dataType: int64
+		lineageTag: 80a25965-6a14-5dec-903b-5c71a1172e4b
+		summarizeBy: average
+		sourceColumn: ArtistCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationMin
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1d3c920-c7cd-536b-a64a-34013e6ec4ee
+		summarizeBy: average
+		sourceColumn: DurationMin
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationBand
+		dataType: string
+		lineageTag: 331671c0-7652-5e2e-8cf7-83f7c71005d4
+		summarizeBy: none
+		sourceColumn: DurationBand
+		sortByColumn: DurationBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationBandOrder
+		dataType: int64
+		isHidden
+		lineageTag: fcac5d66-6d0e-5b10-b45c-f422326b5106
+		summarizeBy: none
+		sourceColumn: DurationBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Danceability
+		dataType: double
+		formatString: 0.000
+		lineageTag: 4cd02a6f-9b72-556f-8b2d-b83ec383e0b5
+		summarizeBy: average
+		sourceColumn: Danceability
+
+		annotation SummarizationSetBy = Automatic
+
+	column Energy
+		dataType: double
+		formatString: 0.000
+		lineageTag: 71172334-2e78-5764-b1f9-aeba567292c2
+		summarizeBy: average
+		sourceColumn: Energy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valence
+		dataType: double
+		formatString: 0.000
+		lineageTag: f7db4c99-296f-5e1b-bc7b-d2f23e9e3f8f
+		summarizeBy: average
+		sourceColumn: Valence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acousticness
+		dataType: double
+		formatString: 0.000
+		lineageTag: 565aca7c-2c60-5533-9502-024e1bfd5012
+		summarizeBy: average
+		sourceColumn: Acousticness
+
+		annotation SummarizationSetBy = Automatic
+
+	column Speechiness
+		dataType: double
+		formatString: 0.000
+		lineageTag: 88ea5d8b-c5d7-5559-9739-4c3a9609e860
+		summarizeBy: average
+		sourceColumn: Speechiness
+
+		annotation SummarizationSetBy = Automatic
+
+	column Instrumentalness
+		dataType: double
+		formatString: 0.000
+		lineageTag: 81d99190-489b-5f18-bdfb-34f132609099
+		summarizeBy: average
+		sourceColumn: Instrumentalness
+
+		annotation SummarizationSetBy = Automatic
+
+	column Liveness
+		dataType: double
+		formatString: 0.000
+		lineageTag: 45b7d135-fffd-5dc1-8638-d0dbb9305356
+		summarizeBy: average
+		sourceColumn: Liveness
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loudness
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8ba30ab3-910c-5a10-b3c7-a11d1da5beb0
+		summarizeBy: average
+		sourceColumn: Loudness
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5cbfe7c2-0ca8-5adc-97cf-e8eb38739e22
+		summarizeBy: average
+		sourceColumn: Tempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DanceabilityBin
+		dataType: double
+		formatString: 0.0
+		lineageTag: 28d53ab8-b8be-5345-822a-c0b9fa34b713
+		summarizeBy: none
+		sourceColumn: DanceabilityBin
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnergyBin
+		dataType: double
+		formatString: 0.0
+		lineageTag: 27fcaf43-f9be-525d-9d2c-8b388bf116c1
+		summarizeBy: none
+		sourceColumn: EnergyBin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValenceBin
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1210540b-6dbd-5584-acf5-5eb17fe9be8d
+		summarizeBy: none
+		sourceColumn: ValenceBin
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcousticnessBin
+		dataType: double
+		formatString: 0.0
+		lineageTag: 92f3563d-4ae7-51d7-ab64-80fe07ca9dc1
+		summarizeBy: none
+		sourceColumn: AcousticnessBin
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempoBand
+		dataType: int64
+		lineageTag: 2e8151e7-fba0-58e4-9367-df5bded92b8e
+		summarizeBy: none
+		sourceColumn: TempoBand
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTrack = m
+		mode: import
+		source =
+				let
+				    Source = Tracks_Clean,
+				    Renamed = Table.RenameColumns(Source, {{"track_id", "TrackID"}, {"track_name", "Track"}, {"album_name", "Album"}, {"artists", "Artists"}, {"track_genre", "GenreKey"}, {"popularity", "Popularity"}, {"danceability", "Danceability"}, {"energy", "Energy"}, {"valence", "Valence"}, {"acousticness", "Acousticness"}, {"speechiness", "Speechiness"}, {"instrumentalness", "Instrumentalness"}, {"liveness", "Liveness"}, {"loudness", "Loudness"}, {"tempo", "Tempo"}}),
+				    Kept = Table.SelectColumns(Renamed, {"TrackID", "Track", "Album", "Artists", "ArtistKey", "GenreKey", "KeyKey", "Collab", "Content", "MatchKey", "Popularity", "IsHit", "ArtistCount", "DurationMin", "DurationBand", "DurationBandOrder", "Danceability", "Energy", "Valence", "Acousticness", "Speechiness", "Instrumentalness", "Liveness", "Loudness", "Tempo", "DanceabilityBin", "EnergyBin", "ValenceBin", "AcousticnessBin", "TempoBand"}),
+				    AddedKey = Table.AddIndexColumn(Kept, "TrackRowKey", 1, 1, Int64.Type)
+				in
+				    AddedKey
+
+	annotation PBI_ResultType = Table
+

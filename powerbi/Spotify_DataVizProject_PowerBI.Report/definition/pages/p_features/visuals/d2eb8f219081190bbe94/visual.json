@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d2eb8f219081190bbe94",
+  "position": {
+    "x": 1006,
+    "y": 20,
+    "z": 4001,
+    "height": 26,
+    "width": 246
+  },
+  "visual": {
+    "visualType": "bookmarkNavigator",
+    "drillFilterOtherVisuals": true
+  },
+  "howCreated": "InsertVisualButton"
+}

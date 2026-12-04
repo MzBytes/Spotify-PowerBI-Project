@@ -1,0 +1,44 @@
+relationship 8e73dda4-de7f-58ac-a75b-0bdcc7cea0cf
+	fromColumn: FactTrack.GenreKey
+	toColumn: DimGenre.GenreKey
+
+relationship 19a27f28-53ee-51f1-8a7f-4bae8bcd3fe2
+	fromColumn: FactTrack.ArtistKey
+	toColumn: DimArtist.ArtistKey
+
+relationship d574da8d-b2d7-5719-944e-9bd2a41196a6
+	fromColumn: FactTrack.KeyKey
+	toColumn: DimKey.KeyKey
+
+relationship 2e15ede6-0ee5-599e-bc91-aa69540b337f
+	fromColumn: FactTrack.Collab
+	toColumn: DimCollab.Collab
+
+relationship c14a43ee-2ef6-5a51-8dbc-af962b535fad
+	fromColumn: FactTrack.Content
+	toColumn: DimContent.Content
+
+relationship 54ddc167-7bda-54b5-91ae-fa892d199d78
+	fromColumn: FactStream.ArtistKey
+	toColumn: DimArtist.ArtistKey
+
+relationship 657d1310-335e-5e77-9a1b-822de7486111
+	fromColumn: FactStream.KeyKey
+	toColumn: DimKey.KeyKey
+
+relationship aad034e9-1acf-545a-9ac1-6c6a18f37a6a
+	fromColumn: FactStream.Collab
+	toColumn: DimCollab.Collab
+
+relationship ccfff436-50b4-519c-9db7-fa6dbb8d9c30
+	fromColumn: FactStream.ReleaseYear
+	toColumn: DimReleaseYear.ReleaseYear
+
+relationship c0c89b76-2b27-5d13-949b-b4b0ed0d8e7c
+	fromColumn: FactSongArtist.ArtistKey
+	toColumn: DimArtist.ArtistKey
+
+relationship 0659bb8f-22de-5aed-a431-496632b7b42a
+	fromColumn: FactSongArtist.ReleaseYear
+	toColumn: DimReleaseYear.ReleaseYear
+

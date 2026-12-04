@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p_home",
+    "p_genres",
+    "p_features",
+    "p_artists",
+    "p_explicit",
+    "p_featured",
+    "p_hits",
+    "p_extra"
+  ],
+  "activePageName": "p_home"
+}

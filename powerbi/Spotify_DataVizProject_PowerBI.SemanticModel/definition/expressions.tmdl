@@ -1,0 +1,118 @@
+/// Folder that holds the raw CSV files. Change this one value if the project folder moves.
+expression DataFolder = "D:\College Projects\Spotify-PowerBI-Project\data\raw\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 22225aef-b69b-443f-933b-2b02c40af40d
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+/// Reads one CSV from DataFolder as UTF-8 and promotes the first row to headers.
+expression fnReadCsv =
+		(fileName as text) as table =>
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & fileName), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		    PromotedHeaders
+	lineageTag: 30031c7b-7a50-46b1-ae5c-a847f58b4083
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+/// Turns a song title or artist name into a simple key so the two datasets can be joined:
+/// lower case, cut at " (", " [" or " - " (removes "feat.", "Remastered", ...), keep only a-z and 0-9.
+expression fnMatchKey =
+		(t as nullable text) as text =>
+		let
+		    Lower = Text.Lower(if t = null then "" else t),
+		    CutBracket = if Text.Contains(Lower, " (") then Text.BeforeDelimiter(Lower, " (") else Lower,
+		    CutSquare = if Text.Contains(CutBracket, " [") then Text.BeforeDelimiter(CutBracket, " [") else CutBracket,
+		    CutDash = if Text.Contains(CutSquare, " - ") then Text.BeforeDelimiter(CutSquare, " - ") else CutSquare,
+		    Key = Text.Select(CutDash, {"a".."z", "0".."9"})
+		in
+		    Key
+	lineageTag: 75dfa759-b860-44ae-b00a-c6b6721d0c9d
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+/// Maps Spotify's key number (0 = C ... 11 = B, -1 = unknown) and mode (1 = major) to a key name such as "C#-Major".
+expression fnKeyName =
+		(keyNumber as nullable number, isMajor as logical) as text =>
+		let
+		    Notes = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"},
+		    Name = if keyNumber = null or keyNumber < 0 or keyNumber > 11 then "Unknown" else Notes{keyNumber} & (if isMajor then "-Major" else "-Minor")
+		in
+		    Name
+	lineageTag: 246e5dbf-08c2-4fdb-a88d-f1bbc15787c0
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+/// Kaggle "Spotify Tracks Dataset" (114,000 rows) after cleaning.
+expression Tracks_Clean =
+		let
+		    Source = fnReadCsv("spotify_tracks.csv"),
+		    // the first column is an unnamed row number from the original file
+		    Kept = Table.SelectColumns(Source, {"track_id", "artists", "album_name", "track_name", "popularity", "duration_ms", "explicit", "danceability", "energy", "key", "loudness", "mode", "speechiness", "acousticness", "instrumentalness", "liveness", "valence", "tempo", "time_signature", "track_genre"}),
+		    TypedText = Table.TransformColumnTypes(Kept, {{"track_id", type text}, {"artists", type text}, {"album_name", type text}, {"track_name", type text}, {"track_genre", type text}, {"explicit", type logical}}),
+		    TypedNumbers = Table.TransformColumnTypes(TypedText, {{"popularity", Int64.Type}, {"duration_ms", Int64.Type}, {"key", Int64.Type}, {"mode", Int64.Type}, {"time_signature", Int64.Type}, {"danceability", type number}, {"energy", type number}, {"loudness", type number}, {"speechiness", type number}, {"acousticness", type number}, {"instrumentalness", type number}, {"liveness", type number}, {"valence", type number}, {"tempo", type number}}, "en-US"),
+		    // one row in the file has no artist or track name; popularity 0 marks duplicate / unavailable versions of a song
+		    RemovedMissing = Table.SelectRows(TypedNumbers, each [track_id] <> null and [track_id] <> "" and [artists] <> null and [artists] <> ""),
+		    RemovedZeroPopularity = Table.SelectRows(RemovedMissing, each [popularity] > 0),
+		    // the same track can appear twice in the same genre
+		    RemovedDuplicates = Table.Distinct(RemovedZeroPopularity, {"track_id", "track_genre"}),
+		    AddedPrimaryArtist = Table.AddColumn(RemovedDuplicates, "PrimaryArtist", each Text.Trim(if Text.Contains([artists], ";") then Text.BeforeDelimiter([artists], ";") else [artists]), type text),
+		    AddedArtistCount = Table.AddColumn(AddedPrimaryArtist, "ArtistCount", each List.Count(Text.Split([artists], ";")), Int64.Type),
+		    AddedCollab = Table.AddColumn(AddedArtistCount, "Collab", each if [ArtistCount] > 1 then "With featured artists" else "Solo", type text),
+		    AddedArtistKey = Table.AddColumn(AddedCollab, "ArtistKey", each let k = fnMatchKey([PrimaryArtist]) in if k = "" then Text.Lower([PrimaryArtist]) else k, type text),
+		    AddedMatchKey = Table.AddColumn(AddedArtistKey, "MatchKey", each fnMatchKey([track_name]) & "|" & [ArtistKey], type text),
+		    AddedContent = Table.AddColumn(AddedMatchKey, "Content", each if [explicit] then "Explicit" else "Clean", type text),
+		    AddedKeyKey = Table.AddColumn(AddedContent, "KeyKey", each fnKeyName([key], [mode] = 1), type text),
+		    AddedDuration = Table.AddColumn(AddedKeyKey, "DurationMin", each [duration_ms] / 60000, type number),
+		    AddedDurationBand = Table.AddColumn(AddedDuration, "DurationBandOrder", each List.Min({7, List.Max({1, Number.RoundDown([DurationMin])})}), Int64.Type),
+		    AddedDurationLabel = Table.AddColumn(AddedDurationBand, "DurationBand", each if [DurationBandOrder] = 1 then "Under 2 min" else if [DurationBandOrder] = 7 then "7+ min" else Text.From([DurationBandOrder]) & " min", type text),
+		    AddedDanceBin = Table.AddColumn(AddedDurationLabel, "DanceabilityBin", each List.Min({0.9, Number.RoundDown([danceability] * 10) / 10}), type number),
+		    AddedEnergyBin = Table.AddColumn(AddedDanceBin, "EnergyBin", each List.Min({0.9, Number.RoundDown([energy] * 10) / 10}), type number),
+		    AddedValenceBin = Table.AddColumn(AddedEnergyBin, "ValenceBin", each List.Min({0.9, Number.RoundDown([valence] * 10) / 10}), type number),
+		    AddedAcousticBin = Table.AddColumn(AddedValenceBin, "AcousticnessBin", each List.Min({0.9, Number.RoundDown([acousticness] * 10) / 10}), type number),
+		    AddedTempoBand = Table.AddColumn(AddedAcousticBin, "TempoBand", each List.Min({200, Number.RoundDown([tempo] / 20) * 20}), Int64.Type),
+		    AddedIsHit = Table.AddColumn(AddedTempoBand, "IsHit", each if [popularity] >= 70 then 1 else 0, Int64.Type)
+		in
+		    AddedIsHit
+	lineageTag: 410c6cd4-4e80-4f64-8088-23d240461b44
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Kaggle "Most Streamed Spotify Songs 2023" (953 rows) after cleaning.
+expression Streams_Clean =
+		let
+		    Source = fnReadCsv("spotify_2023_most_streamed.csv"),
+		    Renamed = Table.RenameColumns(Source, {{"track_name", "Track"}, {"artist(s)_name", "Artists"}, {"artist_count", "ArtistCount"}, {"released_year", "ReleaseYear"}, {"released_month", "ReleaseMonth"}, {"released_day", "ReleaseDay"}, {"in_spotify_playlists", "SpotifyPlaylists"}, {"in_spotify_charts", "SpotifyCharts"}, {"streams", "StreamsText"}, {"in_apple_playlists", "ApplePlaylists"}, {"in_apple_charts", "AppleCharts"}, {"in_deezer_playlists", "DeezerPlaylists"}, {"in_deezer_charts", "DeezerCharts"}, {"in_shazam_charts", "ShazamCharts"}, {"bpm", "BPM"}, {"key", "Key"}, {"mode", "Mode"}, {"danceability_%", "Danceability"}, {"valence_%", "Valence"}, {"energy_%", "Energy"}, {"acousticness_%", "Acousticness"}, {"instrumentalness_%", "Instrumentalness"}, {"liveness_%", "Liveness"}, {"speechiness_%", "Speechiness"}}),
+		    // one row has text ("BPM110KeyAModeMajor...") in the streams column: keep only rows where streams is a number
+		    AddedStreams = Table.AddColumn(Renamed, "Streams", each try Int64.From([StreamsText]) otherwise null, Int64.Type),
+		    RemovedBadStreams = Table.SelectRows(AddedStreams, each [Streams] <> null),
+		    // some counts are written with a thousands separator ("1,021") and some are blank
+		    FixedThousands = Table.TransformColumns(RemovedBadStreams, {{"DeezerPlaylists", each Text.Replace(_, ",", ""), type text}, {"ShazamCharts", each Text.Replace(_, ",", ""), type text}}),
+		    BlankToZero = Table.ReplaceValue(FixedThousands, "", "0", Replacer.ReplaceValue, {"ShazamCharts"}),
+		    Typed = Table.TransformColumnTypes(BlankToZero, {{"ArtistCount", Int64.Type}, {"ReleaseYear", Int64.Type}, {"ReleaseMonth", Int64.Type}, {"ReleaseDay", Int64.Type}, {"SpotifyPlaylists", Int64.Type}, {"SpotifyCharts", Int64.Type}, {"ApplePlaylists", Int64.Type}, {"AppleCharts", Int64.Type}, {"DeezerPlaylists", Int64.Type}, {"DeezerCharts", Int64.Type}, {"ShazamCharts", Int64.Type}, {"BPM", Int64.Type}, {"Danceability", Int64.Type}, {"Valence", Int64.Type}, {"Energy", Int64.Type}, {"Acousticness", Int64.Type}, {"Instrumentalness", Int64.Type}, {"Liveness", Int64.Type}, {"Speechiness", Int64.Type}}),
+		    // 105 names contain broken characters from a wrong file encoding ("ï¿½" where a letter such as ñ or an apostrophe was); remove them
+		    CleanedNames = Table.TransformColumns(Typed, {{"Track", each Text.Trim(Text.Replace(_, "#(00EF)#(00BF)#(00BD)", "")), type text}, {"Artists", each Text.Trim(Text.Replace(_, "#(00EF)#(00BF)#(00BD)", "")), type text}}),
+		    BlankKey = Table.ReplaceValue(CleanedNames, "", "Unknown", Replacer.ReplaceValue, {"Key"}),
+		    AddedReleaseDate = Table.AddColumn(BlankKey, "ReleaseDate", each #date([ReleaseYear], [ReleaseMonth], [ReleaseDay]), type date),
+		    AddedPrimaryArtist = Table.AddColumn(AddedReleaseDate, "PrimaryArtist", each Text.Trim(if Text.Contains([Artists], ",") then Text.BeforeDelimiter([Artists], ",") else [Artists]), type text),
+		    AddedArtistKey = Table.AddColumn(AddedPrimaryArtist, "ArtistKey", each let k = fnMatchKey([PrimaryArtist]) in if k = "" then Text.Lower([PrimaryArtist]) else k, type text),
+		    AddedCollab = Table.AddColumn(AddedArtistKey, "Collab", each if [ArtistCount] > 1 then "With featured artists" else "Solo", type text),
+		    AddedKeyKey = Table.AddColumn(AddedCollab, "KeyKey", each if [Key] = "Unknown" then "Unknown" else [Key] & "-" & [Mode], type text),
+		    AddedMatchKey = Table.AddColumn(AddedKeyKey, "MatchKey", each fnMatchKey([Track]) & "|" & [ArtistKey], type text),
+		    // rank by streams (1 = most streamed) and the top-100 flag
+		    Sorted = Table.Sort(AddedMatchKey, {{"Streams", Order.Descending}}),
+		    AddedRank = Table.AddIndexColumn(Sorted, "Rank", 1, 1, Int64.Type),
+		    AddedHitGroup = Table.AddColumn(AddedRank, "HitGroup", each if [Rank] <= 100 then "Top 100" else "Other 852 songs", type text)
+		in
+		    AddedHitGroup
+	lineageTag: d45f3f63-14ba-4c80-ae2f-f4d3e13f3b94
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+

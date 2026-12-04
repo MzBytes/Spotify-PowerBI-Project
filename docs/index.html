@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify project · Team study guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#121212; --panel:#181818; --panel2:#202020; --line:#2a2a2a; --text:#f1f1f1; --muted:#a7a7a7; --green:#1DB954; --green2:#1ed760; --pink:#E8115B; --orange:#F59B23; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Inter, system-ui, sans-serif; }
+a { color: var(--green2); }
+code, pre { font-family: "JetBrains Mono", Consolas, monospace; font-size: .86em; }
+code { background: #262626; padding: .1em .35em; border-radius: 5px; }
+pre { background: #0b0b0b; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; white-space: pre-wrap; }
+.layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+nav.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #000; padding: 26px 18px; border-right: 1px solid var(--line); }
+nav.side .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; margin-bottom: 22px; }
+nav.side .logo i { width: 30px; height: 30px; border-radius: 50%; background: var(--green); display: grid; place-items: center; font-style: normal; color: #000; }
+nav.side a { display: block; color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+nav.side a:hover, nav.side a.on { color: #fff; background: #1f1f1f; }
+nav.side .h { color: #6a6a6a; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 18px 10px 6px; font-weight: 700; }
+main { min-width: 0; }
+.hero { padding: 64px 56px 48px; background: linear-gradient(180deg, #1e5631 0%, #14361f 45%, var(--bg) 100%); }
+.hero .tag { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #cfe9d8; }
+.hero h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.05; margin: 10px 0 16px; letter-spacing: -.02em; }
+.hero p { max-width: 760px; color: #d9e8de; font-size: 18px; margin: 0; }
+section { padding: 44px 56px; border-bottom: 1px solid var(--line); }
+h2 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.01em; }
+h3 { font-size: 20px; margin: 26px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 22px; max-width: 820px; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 28px; }
+.kpi { background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 16px; }
+.kpi b { display: block; font-size: 26px; white-space: nowrap; color: var(--green2); line-height: 1.1; }
+.kpi span { font-size: 13px; color: #cfd8d2; }
+.answer { background: var(--panel); border-left: 4px solid var(--green); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 16px 0; }
+.answer::before { content: "THE ANSWER"; display: block; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--green); margin-bottom: 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; display: block; }
+.q { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 10px; max-width: 1100px; }
+.q .grid-text { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+.q .num { font-size: 13px; font-weight: 800; color: var(--green); letter-spacing: .12em; }
+.how { background: var(--panel2); border-radius: 10px; padding: 12px 16px; font-size: 14.5px; color: #d3d3d3; }
+.how b { color: #fff; }
+.how ul { margin: 6px 0 0; padding-left: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; }
+details summary { cursor: pointer; padding: 13px 16px; font-weight: 600; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "+"; display: inline-block; width: 22px; color: var(--green); font-weight: 800; }
+details[open] summary::before { content: "−"; }
+details .a { padding: 0 16px 14px 38px; color: #cfcfcf; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #262626; color: #d0d0d0; margin-right: 6px; }
+.pill.g { background: rgba(29,185,84,.18); color: var(--green2); }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { position: relative; padding: 0 0 14px 44px; }
+.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #000; font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+.search { width: 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: #fff; font: inherit; margin-bottom: 10px; }
+.lb { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; place-items: center; z-index: 10; cursor: zoom-out; padding: 20px; }
+.lb.on { display: grid; } .lb img { max-width: 96vw; max-height: 92vh; border-radius: 8px; }
+.member { display: grid; grid-template-columns: 44px 1fr; gap: 12px; }
+.member .b { width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #000; font-weight: 800; display: grid; place-items: center; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } nav.side { display: none; } .q, .grid2, .grid3 { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } section, .hero { padding: 32px 22px; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="logo"><i>♪</i> Spotify project</div>
+  <a href="#top">Overview</a>
+  <div class="h">Understand</div>
+  <a href="#basics">Key ideas in 5 minutes</a>
+  <a href="#build">How we built it</a>
+  <a href="#model">Data model and DAX</a>
+  <div class="h">The answers</div>
+  <a href="#q1">1 · Genres</a><a href="#q2">2 · Audio features</a><a href="#q3">3 · Artists</a><a href="#q4">4 · Explicit</a>
+  <a href="#q5">5 · Featured artists</a><a href="#q6">6 · Hit songs</a><a href="#q7">7 · Our questions</a>
+  <div class="h">Defend it</div>
+  <a href="#interact">Interactivity and checklist</a><a href="#limits">Limits</a><a href="#plan">Who presents what</a>
+  <a href="#drills">Live-change drills</a><a href="#qa">Question bank</a>
+</nav>
+<main>
+<div class="hero" id="top">
+  <div class="tag">Data Visualization · Topic B · Power BI</div>
+  <h1>What makes a song popular on Spotify?</h1>
+  <p>Our team guide. Read it top to bottom once and you can explain every page of <code>Spotify_DataVizProject_PowerBI.pbix</code>,
+  every cleaning step and every number. Click any screenshot to enlarge it.</p>
+  <div class="kpis">
+    <div class="kpi"><b>80,393</b><span>songs after cleaning</span></div>
+    <div class="kpi"><b>114</b><span>genres</span></div>
+    <div class="kpi"><b>952</b><span>most-streamed songs</span></div>
+    <div class="kpi"><b>489 bn</b><span>streams in total</span></div>
+    <div class="kpi"><b>302</b><span>songs in both datasets (31.7%)</span></div>
+  </div>
+</div>
+
+<section>
+  <h2>The answer in one paragraph</h2>
+  <div class="answer">No single ingredient makes a hit. Genre and artist matter most: pop-film, K-pop and pop are the most popular genres, and
+  streams are concentrated on a few stars (10% of artists earn 53% of all streams). Audio features have only weak links with popularity;
+  songs with <i>middle</i> danceability and energy do best. Explicit songs and songs with featured artists are a little more popular, but
+  solo songs get more streams, and the effects change from genre to genre.</div>
+</section>
+
+<section id="basics">
+  <h2>Key ideas in 5 minutes</h2>
+  <p class="lead">The words you will hear in the discussion, explained simply.</p>
+  <div class="grid3">
+    <div class="card"><h4>Popularity (0-100)</h4><p>Spotify's own score, mostly based on how many plays a song had recently. It is in the tracks dataset.</p></div>
+    <div class="card"><h4>Streams</h4><p>Total number of plays since release. Only in the most-streamed dataset (952 songs). A different way to measure success.</p></div>
+    <div class="card"><h4>Hit</h4><p>In our report: a track with popularity 70 or more (hit rate = share of such tracks). For streams: the top 100 songs.</p></div>
+    <div class="card"><h4>Danceability, energy, valence</h4><p>Values from 0 to 1 that Spotify computes from the audio: how danceable, how intense, how happy a song sounds.</p></div>
+    <div class="card"><h4>Acousticness, tempo</h4><p>How acoustic (not electronic) a song is (0-1), and its speed in beats per minute (BPM).</p></div>
+    <div class="card"><h4>Correlation (r)</h4><p>A number from -1 to +1 that shows how two values move together. Near 0 means no straight-line link. We calculated it in DAX.</p></div>
+    <div class="card"><h4>Featured artist</h4><p>A second artist credited on a song ("feat."). We call songs with more than one artist "With featured artists".</p></div>
+    <div class="card"><h4>Explicit</h4><p>Spotify's flag for songs with strong language. Everything else is "Clean".</p></div>
+    <div class="card"><h4>Pareto / concentration</h4><p>Ranking artists by streams and adding up their share: if the line rises fast, a few artists get most streams.</p></div>
+  </div>
+  <h3>Power BI in four steps</h3>
+  <ol class="steps">
+    <li><b>Power Query</b> (Home → Transform data): load and clean the CSV files. Every action is saved as an "applied step".</li>
+    <li><b>Model view</b>: link the tables in a star schema (fact tables with numbers in the middle, dimension tables to filter by around them).</li>
+    <li><b>DAX measures</b>: formulas such as <code>Avg Popularity = AVERAGE(FactTrack[Popularity])</code> that recalculate for whatever is filtered.</li>
+    <li><b>Report view</b>: charts, slicers, buttons, bookmarks, drill-through and tooltips.</li>
+  </ol>
+</section>
+
+<section id="build">
+  <h2>How we built it</h2>
+  <p class="lead">Two Kaggle datasets, both in <code>data/raw/</code>.</p>
+  <table>
+    <tr><th>Dataset</th><th>Rows</th><th>What we use it for</th></tr>
+    <tr><td>Spotify Tracks Dataset (<code>spotify_tracks.csv</code>)</td><td>114,000</td><td>Popularity, genre, explicit flag, audio features (questions 1, 2, 4, 5, 7)</td></tr>
+    <tr><td>Most Streamed Spotify Songs 2023 (<code>spotify_2023_most_streamed.csv</code>)</td><td>953</td><td>Streams, artists, playlists, release year (questions 3, 5, 6, 7)</td></tr>
+  </table>
+  <h3>Cleaning steps (Power Query)</h3>
+  <ol class="steps">
+    <li><b>Parameter and function:</b> <code>DataFolder</code> (folder of the files) and <code>fnReadCsv</code> (reads UTF-8, promotes headers).</li>
+    <li><b>Tracks:</b> removed the unnamed index column, set types, removed 1 row with no artist, removed rows with popularity 0 (duplicate/unavailable versions) and duplicate track+genre rows → 97,706 rows, 80,393 different songs.</li>
+    <li><b>New columns:</b> main artist, artist count, Solo / With featured artists, Explicit / Clean, key name (e.g. "C#-Major"), duration band, 0.1 bands for the audio features, 20-BPM tempo bands, hit flag.</li>
+    <li><b>Most streamed:</b> removed 1 row with text in the streams column, removed thousands separators ("1,021"), blanks → 0 / "Unknown", built the release date.</li>
+    <li><b>Broken names:</b> 105 names had "ï¿½" from a wrong encoding; we removed those characters (some names stay incomplete, e.g. "Seo" = Señorita).</li>
+    <li><b>Rank and Top 100:</b> sorted by streams and added an index (Rank) and a Top 100 / Other column.</li>
+    <li><b>Join (no shared ID):</b> function <code>fnMatchKey</code> makes a key from title + main artist (lower case, cut at " (" / " - ", letters and digits only). Left join → <b>302 of 952 matched (31.7%)</b>.</li>
+    <li><b>One row per credited artist:</b> split "Latto, Jung Kook" into two rows (FactSongArtist), so featured artists also get credit.</li>
+    <li><b>Dimensions:</b> artists (with rank by streams), genres, 24 keys, Solo/Featured, Explicit/Clean, release years with decade.</li>
+  </ol>
+  <details><summary>Show the fnMatchKey function (M)</summary><div class="a"><pre>(t as nullable text) as text =>
+let
+    Lower = Text.Lower(if t = null then "" else t),
+    CutBracket = if Text.Contains(Lower, " (") then Text.BeforeDelimiter(Lower, " (") else Lower,
+    CutSquare = if Text.Contains(CutBracket, " [") then Text.BeforeDelimiter(CutBracket, " [") else CutBracket,
+    CutDash = if Text.Contains(CutSquare, " - ") then Text.BeforeDelimiter(CutSquare, " - ") else CutSquare,
+    Key = Text.Select(CutDash, {"a".."z", "0".."9"})
+in
+    Key</pre></div></details>
+</section>
+
+<section id="model">
+  <h2>Data model and DAX</h2>
+  <p class="lead">Star schema: 3 fact tables, 6 dimension tables, 11 one-to-many relationships (single direction). Artist, key and solo/featured are shared by both datasets.</p>
+  <img class="shot" src="img/pbi-model.png" alt="Data model">
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h4>FactTrack</h4><p>One row per track per genre (97,706). Popularity, audio features, explicit, duration.</p></div>
+    <div class="card"><h4>FactStream</h4><p>One row per most-streamed song (952). Streams, playlists, release year, rank, matched popularity.</p></div>
+    <div class="card"><h4>FactSongArtist</h4><p>One row per credited artist per song. Gives featured artists credit in the top-10 charts.</p></div>
+  </div>
+  <h3>The DAX you must be able to explain</h3>
+  <div class="grid2">
+    <div class="card"><h4>Running total: Cumulative Streams Share</h4><pre>VAR CurrentRank = MAX ( DimArtist[StreamsRank] )
+VAR Upto = CALCULATE ( [Total Streams],
+    FILTER ( ALL ( DimArtist ),
+        DimArtist[StreamsRank] &lt;= CurrentRank ) )
+RETURN DIVIDE ( Upto,
+    CALCULATE ( [Total Streams], ALL ( DimArtist ) ) )</pre><p>For rank N: add the streams of artists ranked 1..N, divide by all streams. This draws the Pareto line on page 3.</p></div>
+    <div class="card"><h4>Ranking: Artist Rank by Streams</h4><pre>RANKX (
+    FILTER ( ALL ( DimArtist ),
+        NOT ISBLANK ( [Credited Streams] ) ),
+    [Credited Streams], , DESC, SKIP )</pre><p>Ranks every artist that has streams. The top-10 charts use the filter "rank ≤ 10".</p></div>
+    <div class="card"><h4>Correlation: Corr Danceability</h4><pre>VAR MeanX = AVERAGE ( FactTrack[Danceability] )
+VAR MeanY = AVERAGE ( FactTrack[Popularity] )
+VAR Cov = SUMX ( FactTrack, (x - MeanX) * (y - MeanY) )
+RETURN DIVIDE ( Cov, SdX * SdY )</pre><p>Pearson r written by hand: covariance divided by the two standard deviations (shortened here).</p></div>
+    <div class="card"><h4>CALCULATE with a filter</h4><pre>Avg Popularity Explicit =
+CALCULATE ( [Avg Popularity],
+    DimContent[Content] = "Explicit" )</pre><p>Same measure, filter changed to explicit songs only. All "Solo / Featured / Explicit / Clean / Top 100" measures work like this.</p></div>
+  </div>
+  <p style="margin-top:14px">All 64 measures with their DAX: <input class="search" id="ms" placeholder="Search measures (e.g. rank, corr, streams)"></p>
+  <div id="mlist"></div>
+</section>
+
+<section id="q1">
+  <div class="q"><div><div class="num">QUESTION 1 · GENRES</div><h2>Which genres have the most songs and the highest popularity?</h2>
+    <div class="answer">Pop-film (59.4), K-pop (59.2) and pop (58.4) have the highest average popularity; romance and Iranian music the lowest. Song counts are almost equal (~1,000 per genre) because the data was sampled per genre; after cleaning, jazz has the fewest (318). More songs does not mean a more popular genre.</div>
+    <div class="how"><b>In Power BI:</b><ul><li>Bar chart of <code>[Avg Popularity]</code> by genre, filter <code>[Genre Popularity Rank] ≤ 15</code>.</li><li>Bar chart of <code>[Track Rows]</code>, filter <code>[Genre Size Rank] ≤ 15</code>; scatter songs vs popularity (one dot per genre).</li><li>Slicer: Lyrics (explicit / clean).</li></ul></div></div>
+    <img class="shot" src="img/pbi-genres.jpg" alt="Genres page"></div>
+</section>
+
+<section id="q2">
+  <div class="q"><div><div class="num">QUESTION 2 · AUDIO FEATURES</div><h2>How are danceability, energy, valence, tempo and acousticness linked to popularity?</h2>
+    <div class="answer">Only weakly: all correlations are close to 0 (danceability +0.061, energy −0.036, valence −0.013, tempo −0.019, acousticness −0.007). The line charts explain why: the link is a hump, not a straight line. Middle values (danceability 0.5-0.7, energy 0.4-0.7, acousticness 0.2-0.4) are the most popular; extremes are least popular. Inside one genre the links can be stronger (K-pop: acousticness −0.42).</div>
+    <div class="how"><b>In Power BI:</b><ul><li>5 cards with the correlation measures; 4 line charts of <code>[Avg Popularity]</code> by feature band (made in Power Query).</li><li>Scatter of genres (avg danceability vs avg popularity) with a custom tooltip.</li><li>Genre slicer + bookmarks "All genres" / "K-pop only".</li></ul></div></div>
+    <img class="shot" src="img/pbi-features.jpg" alt="Audio features page"></div>
+</section>
+
+<section id="q3">
+  <div class="q"><div><div class="num">QUESTION 3 · ARTISTS</div><h2>Top 10 artists by streams and by hits. Do a few artists get most of the streams?</h2>
+    <div class="answer">By streams: The Weeknd (23.9 bn) and Bad Bunny (23.8 bn), then Ed Sheeran, Taylor Swift, Harry Styles. By hits (songs in the list): Bad Bunny 40, Taylor Swift 38, The Weeknd 37. Yes, streams are concentrated: the top 10 main artists earn 24%, the top 10% (46 of 458) earn 53%, and just 40 artists earn half of all streams.</div>
+    <div class="how"><b>In Power BI:</b><ul><li>Two bar charts filtered by the ranking measures (rank ≤ 10).</li><li>Pareto line: <code>[Cumulative Streams Share]</code> by artist rank (running total).</li><li>This page is also the <b>drill-through target</b> (field: artist).</li></ul></div></div>
+    <img class="shot" src="img/pbi-artists.jpg" alt="Artists page"></div>
+</section>
+
+<section id="q4">
+  <div class="q"><div><div class="num">QUESTION 4 · EXPLICIT SONGS</div><h2>Do explicit songs do better or worse than clean songs?</h2>
+    <div class="answer">Better on average: popularity 42.1 vs 38.4, and the hit rate is double (10.5% vs 5.1%). Only 1 song in 12 is explicit. Inside genres it changes: explicit wins in pop, R&amp;B, dance and rock, but loses in hip-hop and K-pop.</div>
+    <div class="how"><b>In Power BI:</b><ul><li>Cards with <code>[Avg Popularity Explicit]</code>, <code>[Avg Popularity Clean]</code>, hit rates.</li><li>Columns by content, donut of the explicit share, clustered bar of 8 big genres split by explicit/clean.</li></ul></div></div>
+    <img class="shot" src="img/pbi-explicit.jpg" alt="Explicit page"></div>
+</section>
+
+<section id="q5">
+  <div class="q"><div><div class="num">QUESTION 5 · FEATURED ARTISTS</div><h2>Do songs with featured artists get more streams or higher popularity?</h2>
+    <div class="answer">Higher popularity (40.5 vs 38.1), but fewer streams: among the most-streamed songs, solo songs have a median of 334 M streams against 237 M for featured songs. Featured songs are mostly recent (released after 2020).</div>
+    <div class="how"><b>In Power BI:</b><ul><li>Popularity by Solo/Featured (tracks dataset) next to average and median streams (streams dataset): the same dimension filters both facts.</li><li>Songs by decade split by type. Slicer: release decade.</li></ul></div></div>
+    <img class="shot" src="img/pbi-featured.jpg" alt="Featured page"></div>
+</section>
+
+<section id="q6">
+  <div class="q"><div><div class="num">QUESTION 6 · HIT SONGS</div><h2>How is a typical top-100 song different from an average song?</h2>
+    <div class="answer">The top 100 average 1.86 bn streams (all 952: 514 M) and together earn 38% of all streams. They are older (released 2013 on average vs 2018) and in about 4× more playlists, but they <i>sound</i> almost the same (danceability 63% vs 67%, energy 65% vs 64%).</div>
+    <div class="how"><b>In Power BI:</b><ul><li>Table of songs (right-click an artist → Drill through → 3 Artists).</li><li>Clustered bar of audio features by Top 100 / Other; decomposition tree of streams.</li><li>Slicer: Solo / featured.</li></ul></div></div>
+    <img class="shot" src="img/pbi-hits.jpg" alt="Hit songs page"></div>
+</section>
+
+<section id="q7">
+  <div class="q"><div><div class="num">QUESTION 7 · OUR QUESTIONS</div><h2>Joining the datasets, playlists and song length</h2>
+    <div class="answer">(a) 302 of 952 songs (31.7%) matched on title + main artist. (b) Playlists are the strongest link to streams (r = 0.79). (c) Songs of 3-4 minutes are the most popular; very short and very long songs score lower.</div>
+    <div class="how"><b>In Power BI:</b><ul><li>Cards <code>[Matched Songs]</code>, <code>[Match Rate]</code>, <code>[Corr Playlists and Streams]</code>.</li><li>Scatter playlists vs streams with a custom tooltip (artist, year, rank); popularity by duration band; scatter for the matched songs.</li></ul></div></div>
+    <img class="shot" src="img/pbi-extra.jpg" alt="Our questions page"></div>
+</section>
+
+<section id="interact">
+  <h2>Interactivity and the brief checklist</h2>
+  <table>
+    <tr><th>Requirement</th><th>Where</th></tr>
+    <tr><td>Power Query cleaning</td><td>9 steps above; staging queries <code>Tracks_Clean</code>, <code>Streams_Clean</code></td></tr>
+    <tr><td>Star schema (≥1 fact, ≥2 dims)</td><td>3 facts, 6 dimensions, 11 relationships</td></tr>
+    <tr><td>DAX with running totals and rankings</td><td>Cumulative Streams Share, Artist/Genre rank measures (64 measures)</td></tr>
+    <tr><td>≥5 pages, ≥20 visuals, ≥6 types</td><td>8 pages, 61 visuals, 9 types (card, line, bar, column, scatter, table, donut, decomposition tree, slicer)</td></tr>
+    <tr><td>Titles state the finding, same theme</td><td>e.g. "Mid-range danceability (0.5-0.7) is the most popular"; theme Spotify Story</td></tr>
+    <tr><td>≥3 slicers</td><td>Lyrics (p1), Genre (p2), Release decade (p5), Solo/featured (p6)</td></tr>
+    <tr><td>Drill-through</td><td>Page 3 Artists, field DimArtist[Artist]; from the table on page 6</td></tr>
+    <tr><td>Custom tooltip</td><td>Scatter charts on pages 2 and 7 (extra fields in the Tooltips well)</td></tr>
+    <tr><td>Buttons + bookmark</td><td>Navigation buttons on every page; bookmarks "All genres" / "K-pop only" on page 2</td></tr>
+    <tr><td>Join reported</td><td>302 of 952 songs matched (31.7%) - page 7 and the written report</td></tr>
+  </table>
+</section>
+
+<section id="limits">
+  <h2>Limits (say these before they ask)</h2>
+  <ul>
+    <li><b>Correlation is not cause:</b> songs in many playlists get more streams, but popular songs are also added to more playlists.</li>
+    <li><b>Popularity ≠ streams:</b> popularity is based on recent plays and changes over time; streams are all-time totals.</li>
+    <li><b>Sampled data:</b> the tracks dataset has ~1,000 songs per genre, so it says nothing about the real size of genres.</li>
+    <li><b>Only 31.7% matched</b> across the two datasets, and some names were damaged by the file encoding.</li>
+    <li><b>Survivor bias:</b> the most-streamed list only contains hits, so it cannot show why songs fail.</li>
+  </ul>
+</section>
+
+<section id="plan">
+  <h2>Who presents what (5 members, ~12 minutes)</h2>
+  <div class="grid2">
+    <div class="card member"><div class="b">1</div><div><h4>Question, data and the answer</h4><p>Home page; two datasets; popularity vs streams; join result (302 / 952).</p></div></div>
+    <div class="card member"><div class="b">2</div><div><h4>Power Query and model</h4><p>Cleaning steps, fnMatchKey, star schema, why FactSongArtist exists.</p></div></div>
+    <div class="card member"><div class="b">3</div><div><h4>Genres and audio features</h4><p>Pages 1-2: the "hump" pattern, correlation measure, bookmarks.</p></div></div>
+    <div class="card member"><div class="b">4</div><div><h4>Artists, explicit, featured</h4><p>Pages 3-5: running total and ranking DAX, drill-through demo.</p></div></div>
+    <div class="card member"><div class="b">5</div><div><h4>Hit songs, our questions, limits</h4><p>Pages 6-7, tooltips, limits and the conclusion.</p></div></div>
+  </div>
+</section>
+
+<section id="drills">
+  <h2>Live-change drills</h2>
+  <p class="lead">They may ask you to change something. Practise each once.</p>
+  <details><summary>Change a chart type or title</summary><div class="a">Select the visual → Visualizations pane → click another chart icon. Title: Format visual → General → Title → Text (keep it a finding).</div></details>
+  <details><summary>Show the top 5 instead of the top 10 artists</summary><div class="a">Select the bar chart → Filters pane → "Artist Rank by Streams is less than or equal to 10" → change to 5.</div></details>
+  <details><summary>Add a slicer</summary><div class="a">Click empty canvas → Slicer → drag a field (e.g. <code>DimKey[Mode]</code>) into Field. Format → Slicer settings → Style (Dropdown / Tile).</div></details>
+  <details><summary>Write a new measure</summary><div class="a">Right-click <code>_Measures</code> → New measure → e.g. <code>Avg Energy % = AVERAGE(FactStream[Energy])</code> → put it on a card.</div></details>
+  <details><summary>Change the hit threshold from 70 to 80</summary><div class="a">Transform data → <code>Tracks_Clean</code> → step <code>AddedIsHit</code> → change 70 to 80 → Close &amp; Apply. Hit Rate updates everywhere.</div></details>
+  <details><summary>Add a field to a tooltip</summary><div class="a">Select the visual → Build pane → drag a field or measure into the Tooltips well.</div></details>
+  <details><summary>Create a bookmark</summary><div class="a">Set the slicer as you want → View → Bookmarks → Add → rename. Insert → Buttons → Navigator → Bookmark navigator.</div></details>
+  <details><summary>Make another page a drill-through target</summary><div class="a">Open the page → click empty canvas → Build → Drill through → drag e.g. <code>DimGenre[Genre]</code>. Turn "Keep all filters" off.</div></details>
+  <details><summary>Point the report to another folder</summary><div class="a">Transform data → Edit parameters → DataFolder = path ending with \ → Refresh.</div></details>
+</section>
+
+<section id="qa">
+  <h2>Question bank</h2>
+  <input class="search" id="qs" placeholder="Search questions…">
+  <div id="qlist"></div>
+</section>
+</main>
+</div>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+const Q = [
+ ["What is your question and short answer?", "What makes a song popular on Spotify? No single factor: genre and artist matter most (streams are concentrated on few artists); audio features have weak, hump-shaped links; explicit and featured songs are slightly more popular but solo songs get more streams."],
+ ["Why two datasets?", "The brief defines two measures of success: popularity (0-100) in the tracks dataset and streams in the most-streamed dataset. They answer different questions."],
+ ["How did you join them and how many matched?", "No shared ID, so we built a key from title + main artist with fnMatchKey (lower case, cut at ' (' or ' - ', letters/digits only) and merged with a left join. 302 of 952 songs matched (31.7%)."],
+ ["Why is the match rate low?", "The tracks dataset is a sample of about 1,000 songs per genre, not the whole catalogue, and some titles differ (remasters, versions) or were damaged by the encoding."],
+ ["Why did you remove popularity 0?", "Those rows are duplicate or unavailable versions of songs (often the same song on another album). Keeping them would pull averages down without meaning anything."],
+ ["Why does a song appear more than once in FactTrack?", "The dataset lists a song in every genre it was sampled for. We keep one row per track per genre so that genre analysis is correct; Unique Tracks uses DISTINCTCOUNT."],
+ ["What is the grain of each fact table?", "FactTrack: track × genre. FactStream: one most-streamed song. FactSongArtist: one credited artist on one song."],
+ ["Why FactSongArtist?", "'Latto, Jung Kook' is one text value. Splitting it into one row per artist lets featured artists get credit for their songs in the top-10 streams and hits charts."],
+ ["Which dimensions are shared?", "DimArtist, DimKey and DimCollab connect to both datasets, so one slicer can filter popularity and streams together (used on page 5)."],
+ ["Explain Cumulative Streams Share.", "Running total: for an artist ranked N, CALCULATE sums the streams of all artists with rank ≤ N (ALL removes the current artist filter), then DIVIDE by total streams. Plotted by rank it gives the Pareto curve."],
+ ["Explain Artist Rank by Streams.", "RANKX over all artists that have streams, ordered by Credited Streams, descending. Used to filter the top-10 bar charts (rank ≤ 10)."],
+ ["How did you compute correlation?", "Pearson r in DAX: covariance (SUMX of (x-mean)(y-mean)) divided by the product of the two standard deviations. Values near 0 mean no straight-line relationship."],
+ ["Correlations are all near 0. Does that mean features don't matter?", "Not exactly: the line charts show a hump - middle values are the most popular and both extremes are less popular. A straight-line correlation cannot see that. Inside some genres the links are stronger (K-pop acousticness −0.42)."],
+ ["Which genres are most popular?", "Pop-film 59.4, K-pop 59.2, pop 58.4 (average popularity). Lowest: romance and Iranian."],
+ ["Which genre has the most songs?", "Almost all have ~1,000 because of sampling (sertanejo 999). After removing popularity-0 rows jazz has the fewest (318)."],
+ ["Top artists?", "By streams: The Weeknd 23.9 bn, Bad Bunny 23.8 bn, Ed Sheeran 15.3 bn, Taylor Swift 14.6 bn. By hits: Bad Bunny 40, Taylor Swift 38, The Weeknd 37."],
+ ["Do a few artists get most streams?", "Yes: top 10 main artists = 24%, top 10% (46 of 458) = 53%, 40 artists = 50% of all streams."],
+ ["Explicit vs clean?", "Explicit: 42.1 average popularity, 10.5% hit rate. Clean: 38.4 and 5.1%. But only 8.6% of songs are explicit and in hip-hop and K-pop clean songs do better."],
+ ["Featured vs solo?", "Popularity: featured 40.5 vs solo 38.1. Streams (most-streamed list): solo median 334 M vs featured 237 M. So the answer depends on the measure."],
+ ["How is a top-100 song different?", "Far more streams (1.86 bn vs 514 M average) and playlists (~4×), older (2013 vs 2018), but almost the same audio features."],
+ ["What were your own questions?", "(a) How many songs match across datasets (302, 31.7%). (b) Playlists vs streams (r = 0.79). (c) Song length vs popularity (3-4 minutes best)."],
+ ["Where is the drill-through?", "Page 3 Artists has DimArtist[Artist] as drill-through field. On page 6, right-click an artist in the table → Drill through → 3 Artists shows only that artist."],
+ ["Where are custom tooltips?", "On the scatter charts of pages 2 and 7: we added fields to the Tooltips well (songs, hit rate, energy on page 2; artist, year, rank on page 7)."],
+ ["Which bookmarks?", "Page 2: 'All genres' and 'K-pop only' (genre slicer states), switched with the bookmark navigator in the header."],
+ ["Which visual types?", "Cards, line, clustered bar, clustered column, scatter, table, donut, decomposition tree and slicers (9 types)."],
+ ["What are the limits?", "Correlation not cause; popularity is recent and changes; tracks are sampled per genre; only 31.7% matched; the most-streamed list only has hits (survivor bias)."],
+ ["What does 'hit rate' mean?", "Share of tracks with popularity 70 or more."],
+ ["How did you handle the broken streams row?", "One row has text ('BPM110KeyAMode...') in the streams column. We converted streams with try Int64.From ... otherwise null and removed the null row (953 → 952)."],
+ ["How did you fix the broken characters?", "105 names contain 'ï¿½' (a wrong encoding). We replaced it with nothing in Power Query; the lost letters cannot be recovered."],
+];
+const ql = document.getElementById("qlist"), qs = document.getElementById("qs");
+const rq = () => { const t = qs.value.toLowerCase(); ql.innerHTML = Q.filter(q => !t || (q[0] + q[1]).toLowerCase().includes(t)).map(q => `<details><summary>${q[0]}</summary><div class="a">${q[1]}</div></details>`).join(""); };
+qs.oninput = rq; rq();
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+fetch("measures.json").then(r => r.json()).then(ms => {
+  const box = document.getElementById("mlist"), s = document.getElementById("ms");
+  const r = () => { const t = s.value.toLowerCase(); const sel = ms.filter(m => !t || (m.name + m.dax + m.folder).toLowerCase().includes(t));
+    box.innerHTML = sel.map(m => `<details><summary>${esc(m.name)} <span class="pill">${esc(m.folder.slice(2))}</span></summary><div class="a">${m.description ? esc(m.description) + "<br>" : ""}<pre>${esc(m.dax)}</pre></div></details>`).join(""); };
+  s.oninput = r; r();
+});
+const lb = document.getElementById("lb");
+document.querySelectorAll(".shot").forEach(i => i.onclick = () => { lb.querySelector("img").src = i.src; lb.classList.add("on"); });
+lb.onclick = () => lb.classList.remove("on");
+const links = [...document.querySelectorAll("nav.side a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); } }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section[id], .hero").forEach(s => io.observe(s));
+</script>
+</body>
+</html>

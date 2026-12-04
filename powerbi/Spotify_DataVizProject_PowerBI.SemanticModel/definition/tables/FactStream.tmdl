@@ -1,0 +1,230 @@
+/// Fact table. One row per song in the 2023 most-streamed list (952 songs after cleaning).
+table FactStream
+	lineageTag: 3ef1608e-2e9f-54f4-8008-475ece5d0f2b
+
+	column Rank
+		dataType: int64
+		lineageTag: f66ecc7b-7961-5a98-ad0b-f16292b82137
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Track
+		dataType: string
+		lineageTag: 93859440-17e0-5dea-805c-0925d7f43b4b
+		summarizeBy: none
+		sourceColumn: Track
+
+		annotation SummarizationSetBy = Automatic
+
+	column Artists
+		dataType: string
+		lineageTag: 80cd1280-9524-5f3a-b833-30af4fb6c2c7
+		summarizeBy: none
+		sourceColumn: Artists
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArtistKey
+		dataType: string
+		isHidden
+		lineageTag: bab79c7b-5e3e-57a2-a277-f6c8e9992ece
+		summarizeBy: none
+		sourceColumn: ArtistKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyKey
+		dataType: string
+		isHidden
+		lineageTag: b069d6bd-a678-5617-addf-ddaf54588157
+		summarizeBy: none
+		sourceColumn: KeyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Collab
+		dataType: string
+		isHidden
+		lineageTag: bec3d969-cb55-5ccf-9436-2506e727cf12
+		summarizeBy: none
+		sourceColumn: Collab
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchKey
+		dataType: string
+		isHidden
+		lineageTag: d2a1396c-1048-5295-9a2a-4360e7f38c62
+		summarizeBy: none
+		sourceColumn: MatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArtistCount
+		dataType: int64
+		lineageTag: d4764d53-81a1-5d28-9541-8f4a058b4c3a
+		summarizeBy: average
+		sourceColumn: ArtistCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReleaseDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 2802ece2-7a61-532a-80d1-c3f247565687
+		summarizeBy: none
+		sourceColumn: ReleaseDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReleaseYear
+		dataType: int64
+		lineageTag: c09e28ee-a274-5fcd-9677-b958fb5c49da
+		summarizeBy: none
+		sourceColumn: ReleaseYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Streams
+		dataType: int64
+		formatString: #,0
+		lineageTag: ed0fa153-5eda-50ea-88cb-92efc63e0123
+		summarizeBy: sum
+		sourceColumn: Streams
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpotifyPlaylists
+		dataType: int64
+		formatString: #,0
+		lineageTag: 172f5fb5-4a5f-57be-a5b4-18cc190c63d6
+		summarizeBy: sum
+		sourceColumn: SpotifyPlaylists
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpotifyCharts
+		dataType: int64
+		lineageTag: a084ab2c-f28b-5ec8-b870-871734abbb2e
+		summarizeBy: sum
+		sourceColumn: SpotifyCharts
+
+		annotation SummarizationSetBy = Automatic
+
+	column ApplePlaylists
+		dataType: int64
+		lineageTag: 1c3919f9-0ae0-53de-ae4d-3ef1354f6d16
+		summarizeBy: sum
+		sourceColumn: ApplePlaylists
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeezerPlaylists
+		dataType: int64
+		lineageTag: 32455455-a99b-5bca-839b-64d6c7dcd4fe
+		summarizeBy: sum
+		sourceColumn: DeezerPlaylists
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShazamCharts
+		dataType: int64
+		lineageTag: 9e924fd6-4173-5d90-95db-546f6e566e5e
+		summarizeBy: sum
+		sourceColumn: ShazamCharts
+
+		annotation SummarizationSetBy = Automatic
+
+	column BPM
+		dataType: int64
+		lineageTag: 6e1eeed1-aaaf-581e-8c2d-d552eaa0ca14
+		summarizeBy: average
+		sourceColumn: BPM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Danceability
+		dataType: int64
+		lineageTag: cc82bc44-f5ae-5ae0-8a8d-41d45443247e
+		summarizeBy: average
+		sourceColumn: Danceability
+
+		annotation SummarizationSetBy = Automatic
+
+	column Energy
+		dataType: int64
+		lineageTag: dab88704-eb5e-5072-948a-535bd8621f8d
+		summarizeBy: average
+		sourceColumn: Energy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valence
+		dataType: int64
+		lineageTag: 67573027-18a4-5cdf-abad-a7e0ea045319
+		summarizeBy: average
+		sourceColumn: Valence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acousticness
+		dataType: int64
+		lineageTag: e788d2cc-8a37-557f-a055-af7b170ba6a8
+		summarizeBy: average
+		sourceColumn: Acousticness
+
+		annotation SummarizationSetBy = Automatic
+
+	column Speechiness
+		dataType: int64
+		lineageTag: 6251a9b9-2863-53ca-9379-7df2920da5db
+		summarizeBy: average
+		sourceColumn: Speechiness
+
+		annotation SummarizationSetBy = Automatic
+
+	column HitGroup
+		dataType: string
+		lineageTag: 91078728-fca6-568a-8015-6478c8020bf9
+		summarizeBy: none
+		sourceColumn: HitGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchedPopularity
+		dataType: int64
+		lineageTag: 45d48294-d5c6-5494-91e1-512ce4405ca4
+		summarizeBy: average
+		sourceColumn: MatchedPopularity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Matched
+		dataType: int64
+		lineageTag: d4e313ff-76fd-5017-8e1e-e5a93899c2c6
+		summarizeBy: sum
+		sourceColumn: Matched
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactStream = m
+		mode: import
+		source =
+				let
+				    Source = Streams_Clean,
+				    // join to the tracks dataset on song title + main artist (there is no shared ID); keep the highest popularity per key
+				    TrackKeys = Table.Group(Tracks_Clean, {"MatchKey"}, {{"MatchedPopularity", each List.Max([popularity]), Int64.Type}}),
+				    Merged = Table.NestedJoin(Source, {"MatchKey"}, TrackKeys, {"MatchKey"}, "T", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "T", {"MatchedPopularity"}),
+				    AddedMatched = Table.AddColumn(Expanded, "Matched", each if [MatchedPopularity] = null then 0 else 1, Int64.Type),
+				    Kept = Table.SelectColumns(AddedMatched, {"Rank", "Track", "Artists", "ArtistKey", "KeyKey", "Collab", "MatchKey", "ArtistCount", "ReleaseDate", "ReleaseYear", "Streams", "SpotifyPlaylists", "SpotifyCharts", "ApplePlaylists", "DeezerPlaylists", "ShazamCharts", "BPM", "Danceability", "Energy", "Valence", "Acousticness", "Speechiness", "HitGroup", "MatchedPopularity", "Matched"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"MatchedPopularity", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
