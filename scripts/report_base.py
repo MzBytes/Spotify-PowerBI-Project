@@ -1,7 +1,7 @@
 """Writes the Power BI report pages and visuals (PBIR format) of Spotify_DataVizProject_PowerBI.
 
 Each page below lists its visuals. A visual is a dict made by one of the helpers (card, line, bar, ...).
-Every chart title states the finding, not just the field name (project rule 5.2).
+Every chart title states the finding, not just the field name.
 Run:  python scripts/build_report.py
 """
 import json
