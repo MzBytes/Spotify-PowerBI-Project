@@ -1,4 +1,4 @@
-"""Writes the Power BI report pages and visuals (PBIR format) of Spotify_DataVizProject_PowerBI.
+"""Writes the Power BI report pages and visuals (PBIR format) of Spotify_MadPotatoes_PowerBI.
 
 Each page below lists its visuals. A visual is a dict made by one of the helpers (card, line, bar, ...).
 Every chart title states the finding, not just the field name.
@@ -10,7 +10,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "powerbi" / "Spotify_DataVizProject_PowerBI.Report"
+REPORT = ROOT / "powerbi" / "Spotify_MadPotatoes_PowerBI.Report"
 DEFN = REPORT / "definition"
 NS = uuid.UUID("7e21c0b4-5a9d-4e3f-8b61-2f4c9d0a6e15")
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"

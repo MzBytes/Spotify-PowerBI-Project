@@ -1,4 +1,4 @@
-"""Writes the Power BI report pages and visuals (PBIR format) of Spotify_DataVizProject_PowerBI.
+"""Writes the Power BI report pages and visuals (PBIR format) of Spotify_MadPotatoes_PowerBI.
 
 Helpers (visual builders, colours) are in report_base.py. Every chart title states the finding.
 Run:  python scripts/build_report.py

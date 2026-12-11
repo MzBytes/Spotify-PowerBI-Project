@@ -1,6 +1,6 @@
 """Builds the written report as a PDF (HTML laid out like a Word document, printed with Microsoft Edge).
 
-Output: report/Spotify_DataVizProject_Report.html and .pdf
+Output: report/Spotify_MadPotatoes_Report.html and .pdf
 Run:  python scripts/build_written_report.py
 """
 import json
@@ -87,6 +87,7 @@ td.c, th.c {{ text-align: center; }}
     <tr><td>Omar Helal Abdo</td><td>2401243616</td></tr>
     <tr><td>Kareem Saeed Mohamed</td><td>2401248585</td></tr>
   </table>
+  <p style="text-align:center;margin-top:14pt">Team: Mad Potatoes</p>
   <div class="date">December 2026</div>
 </div>
 
@@ -211,9 +212,9 @@ between genres and between popularity and streams.</p>
 (nelgiriyewithana); Microsoft Power BI documentation.</p>
 </body></html>"""
 
-html_path = OUT / "Spotify_DataVizProject_Report.html"
+html_path = OUT / "Spotify_MadPotatoes_Report.html"
 html_path.write_text(html, encoding="utf-8")
-pdf = OUT / "Spotify_DataVizProject_Report.pdf"
+pdf = OUT / "Spotify_MadPotatoes_Report.pdf"
 if pdf.exists():
     pdf.unlink()
 edge = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"

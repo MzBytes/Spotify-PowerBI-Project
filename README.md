@@ -15,8 +15,8 @@ artists (40.5 vs 38.1) are slightly more popular, but solo songs get more stream
 
 | File | What |
 |---|---|
-| [`Spotify_DataVizProject_PowerBI.pbix`](Spotify_DataVizProject_PowerBI.pbix) | The Power BI report to submit (8 pages, model and 64 measures) |
-| [`report/Spotify_DataVizProject_Report.pdf`](report/Spotify_DataVizProject_Report.pdf) | Written report: question, sources, cleaning steps, data model, DAX measures, findings, limits |
+| [`Spotify_MadPotatoes_PowerBI.pbix`](Spotify_MadPotatoes_PowerBI.pbix) | The Power BI report to submit (8 pages, model and 64 measures) |
+| [`report/Spotify_MadPotatoes_Report.pdf`](report/Spotify_MadPotatoes_Report.pdf) | Written report: question, sources, cleaning steps, data model, DAX measures, findings, limits |
 | [`powerbi/`](powerbi/) | The same report as a Power BI Project (`.pbip`): model in TMDL, pages in PBIR |
 | [`docs/`](docs/) | The study guide (GitHub Pages) |
 | [`data/raw/`](data/raw/) | The two input datasets |
@@ -41,5 +41,5 @@ artists (40.5 vs 38.1) are slightly more popular, but solo songs get more stream
 
 ## Opening the report
 
-Open `Spotify_DataVizProject_PowerBI.pbix` in Power BI Desktop (the data is inside). To refresh on another computer:
+Open `Spotify_MadPotatoes_PowerBI.pbix` in Power BI Desktop (the data is inside). To refresh on another computer:
 *Home → Transform data → Edit parameters → DataFolder* = the full path of `data\raw\` (ending with `\`), then *Refresh*.

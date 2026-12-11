@@ -8,7 +8,7 @@ import uuid
 from model_spec import TABLES, RELATIONSHIPS, MEASURES, S, I, D, F, B
 
 ROOT = Path(__file__).resolve().parents[1]
-DEF = ROOT / "powerbi" / "Spotify_DataVizProject_PowerBI.SemanticModel" / "definition"
+DEF = ROOT / "powerbi" / "Spotify_MadPotatoes_PowerBI.SemanticModel" / "definition"
 NS = uuid.UUID("2b8f4c1e-7d3a-4f6b-9c2e-8a1d5e7f3b40")
 
 
